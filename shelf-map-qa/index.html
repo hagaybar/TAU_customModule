@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf map in Primo NDE: questions and answers</title>
+<style>
+  :root {
+    --ink: #1d232a; --muted: #5d6873; --line: #d9dee3; --bg: #fbfaf7;
+    --accent: #2e6f8e; --accent-soft: #e6f0f4; --wait: #a15c00; --wait-soft: #fff4e0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 19px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .slide { display: none; position: absolute; inset: 0; padding: 7vh 8vw 120px;
+    overflow-y: auto; }
+  .slide.on { display: block; }
+  .inner { max-width: 980px; margin: 0 auto; }
+  .kicker { font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+  h1.q { font: 700 clamp(26px, 3.2vw, 40px)/1.25 Georgia, "Times New Roman", serif;
+    margin: 0 0 56px; padding-bottom: 28px; border-bottom: 3px solid var(--ink); }
+  .short { font-size: 1.2em; font-weight: 600; margin: 0 0 20px; }
+  ul { margin: 0 0 18px; padding-left: 1.2em; }
+  li { margin: 0 0 10px; }
+  .wait { border: 2px dashed var(--wait); background: var(--wait-soft); color: var(--wait);
+    padding: 14px 18px; border-radius: 6px; font-weight: 600; margin: 18px 0; }
+  .wait small { display: block; font-weight: 400; color: var(--ink); margin-top: 6px; }
+  .demo { margin-top: 34px; padding: 14px 18px; background: var(--accent-soft);
+    border-left: 5px solid var(--accent); border-radius: 0 6px 6px 0; font-size: .92em; }
+  .demo b { color: var(--accent); text-transform: uppercase; font-size: .8em;
+    letter-spacing: .06em; display: block; margin-bottom: 2px; }
+  .cover h1 { font: 700 clamp(32px, 4.5vw, 56px)/1.15 Georgia, serif; margin: 12vh 0 20px; }
+  .cover p { font-size: 1.15em; color: var(--muted); max-width: 720px; }
+  table { border-collapse: collapse; margin: 6px 0 18px; }
+  td { padding: 4px 18px 4px 0; vertical-align: top; }
+  td:first-child { white-space: nowrap; color: var(--muted); }
+
+  nav.arrows { position: fixed; right: 28px; bottom: 26px; display: flex; gap: 10px; z-index: 5; }
+  nav.arrows button { font: inherit; font-size: 16px; padding: 10px 18px; border-radius: 6px;
+    border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+  nav.arrows button.fwd { background: var(--ink); color: #fff; }
+  nav.arrows button[hidden] { display: none; }
+  .count { position: fixed; left: 28px; bottom: 34px; font-size: 14px; color: var(--muted); z-index: 5; }
+
+  .toc-zone { position: fixed; left: 25%; right: 25%; bottom: 0; height: 50px; z-index: 4; }
+  .toc { position: fixed; left: 50%; bottom: 16px; transform: translate(-50%, 12px);
+    width: min(760px, 70vw); max-height: 60vh; overflow-y: auto; background: #fff;
+    border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.12);
+    padding: 10px 14px; font-size: 14px; opacity: 0; pointer-events: none;
+    transition: opacity .15s, transform .15s; z-index: 6; }
+  .toc-zone:hover + .toc, .toc:hover, .toc:focus-within {
+    opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  .toc-hint { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+    font-size: 12px; color: var(--muted); z-index: 3; }
+  .toc h4 { margin: 8px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent); }
+  .toc a { display: block; padding: 3px 6px; color: var(--ink); text-decoration: none; border-radius: 4px; }
+  .toc a:hover { background: var(--accent-soft); }
+  .toc a.cur { background: var(--ink); color: #fff; }
+  /* review mode: remarks per page (body.review) */
+  .remarks { display: none; }
+  body.review .remarks { display: block; margin-top: 30px; }
+  .remarks label { display: block; font-size: 13px; font-weight: 600; color: var(--wait);
+    text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .remarks textarea { width: 100%; min-height: 80px; font: inherit; font-size: 16px; padding: 10px 12px;
+    border: 1px solid var(--wait); border-radius: 6px; background: #fff; resize: vertical; }
+  .remarks .saved { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 1em; }
+  .review-bar { display: none; }
+  body.review .review-bar { display: flex; gap: 8px; align-items: center; position: fixed; top: 12px; right: 16px;
+    z-index: 7; background: var(--wait-soft); border: 1px solid var(--wait); border-radius: 6px;
+    padding: 6px 10px; font-size: 13px; }
+  .review-bar button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 4px;
+    border: 1px solid var(--wait); background: #fff; cursor: pointer; }
+  .toc a.has-remark::after { content: " ✎"; color: var(--wait); }
+</style>
+</head>
+<body class="review">
+
+<!-- ============ COVER ============ -->
+<section class="slide cover" data-toc="Introduction" data-group="">
+  <div class="inner">
+    <div class="kicker">Questions and answers</div>
+    <h1>A shelf map in Primo NDE</h1>
+    <p>At Tel Aviv University's Sourasky Central Library, patrons click "Shelf map" on a Primo record and see the floor plan with the right shelf highlighted. Librarians keep the map up to date in a simple web app.</p>
+    <p>One page per question. Technical questions can be followed up in a separate meeting with the developer.</p>
+  </div>
+</section>
+
+<!-- ============ WORKFLOW ============ -->
+<section class="slide" data-group="Day-to-day work" data-toc="What librarians can do alone">
+  <div class="inner">
+    <div class="kicker">Day-to-day work · 1</div>
+    <h1 class="q">Which tasks can librarians do on their own, and which need technical help? What skills does routine work require?</h1>
+    <p class="short">Librarians do the day-to-day work themselves. Technical help is needed only for new floor plans or software changes.</p>
+    <ul>
+      <li>Staff can move call-number ranges between shelves by clicking the floor plan; add, correct or delete ranges; fix the problems the app lists; undo mistakes by restoring an earlier version; and upload a new floor plan.</li>
+      <li>Two account types: administrators can do everything, including opening accounts; editors change call-number ranges and can be limited to part of the library, such as one floor.</li>
+      <li>Technical help: drawing floor plans, adding a floor, changing the app.</li>
+      <li>Skills: knowing your call numbers and collection names as shown in Primo.</li>
+    </ul>
+    <div class="demo"><b>Show in the app</b>Move a range to another shelf by clicking the floor plan. Compare an editor's view with an administrator's.</div>
+  </div>
+</section>
+
+<section class="slide" data-group="Day-to-day work" data-toc="Collection moves">
+  <div class="inner">
+    <div class="kicker">Day-to-day work · 2</div>
+    <h1 class="q">How do you handle collection moves and shelf reorganisations? Who reports the change, who updates the map, and how soon do users see it?</h1>
+    <p class="short">A librarian updates the map in the app. Users see the change in Primo within about five minutes.</p>
+    <ul>
+      <li>Small move: click the shelf, see its call numbers, choose the new shelf. A whole collection can move in one step.</li>
+      <li>On Save, the app checks the change, keeps the previous version, and publishes.</li>
+      <li>Large reorganisation (shelves added, removed or renamed): upload a new floor plan. The app lists the affected shelves, and a librarian reassigns their call numbers before it goes live.</li>
+      <li>Who does what: the collection managers in our library come to us with the change and what needs revising, the ranges, the floor plan or both. We guide them through making it in the app.</li>
+      <li>So far we have not had to handle an actual reorganisation.</li>
+    </ul>
+    <div class="demo"><b>Show in the app, then in Primo</b>Move a range and save, then show the new shelf on a Primo record (allow five minutes, or use a record changed earlier).</div>
+  </div>
+</section>
+
+<section class="slide" data-group="Day-to-day work" data-toc="Call-number ranges">
+  <div class="inner">
+    <div class="kicker">Day-to-day work · 3</div>
+    <h1 class="q">How do you define call-number ranges? What happens when one class fills several shelves, or a call number fits more than one location?</h1>
+    <p class="short">The map is a table: each line links a call-number range in a collection to one shelf on one floor.</p>
+    <ul>
+      <li>Today: 422 lines, 388 shelves, 19 collections, three floors.</li>
+      <li>A class on several shelves is several lines. For example, 930.5 (Classical Studies) fills three shelves.</li>
+      <li>The app refuses incomplete lines, reversed ranges, unknown floors and shelves missing from the plan. Overlaps only get a warning, since some are intentional.</li>
+      <li>If a call number fits several lines, all matching shelves are highlighted: "The item should be in one of these shelves".</li>
+      <li>Primo matches on the library and collection name shown on the record, plus the call number without the author mark (Cutter). Built for Dewey; Library of Congress would need programming work.</li>
+    </ul>
+    <div class="demo"><b>Show in the app, then in Primo</b>Open the call-number table in the app, then a Primo record with two shelves highlighted (pick it beforehand).</div>
+  </div>
+</section>
+
+<section class="slide" data-group="Day-to-day work" data-toc="Finding and fixing errors">
+  <div class="inner">
+    <div class="kicker">Day-to-day work · 4</div>
+    <h1 class="q">How do you find and correct errors in everyday use? Can users report a wrong location, and how do staff check the map against the shelves?</h1>
+    <p class="short">The app catches most typing mistakes before they are saved. Mistakes it cannot see, such as books not where the map says, are found by staff.</p>
+    <ul>
+      <li>A "Problems" page lists every issue in plain words and can be exported to Excel. Shelves with no call numbers are marked "unassigned".</li>
+      <li>Every save keeps the previous version. The last 20 versions can be compared and brought back.</li>
+      <li>Staff report problems they notice. For example, in November 2026 staff reported seven records without the map button; the cause was in the Alma item data, not in the map.</li>
+      <li>Each time a user opens the map, we record whether a shelf was found. This shows where the map has gaps.</li>
+      <li>Users cannot report a wrong location from Primo yet.</li>
+      <li>The first check against the real shelves was done by hand: walking the shelves, looking at what was on each one, and writing lists.</li>
+      <li>Today there are no regular checks of the map against the shelves. We rely on staff to report mistakes.</li>
+    </ul>
+    <div class="demo"><b>Show in the app</b>Open the Problems page, then the version history, and bring back an earlier version (or show where you would).</div>
+  </div>
+</section>
+
+<section class="slide" data-group="Day-to-day work" data-toc="Effort: first build and upkeep">
+  <div class="inner">
+    <div class="kicker">Day-to-day work · 5</div>
+    <h1 class="q">How much work did the first implementation take, and what is the ongoing workload?</h1>
+    <p class="short">The software took roughly 150 to 250 hours of the developer's time (20 to 30 working days). Upkeep since then is a few days a month.</p>
+    <ul>
+      <li>The Primo button was built mainly in January and February 2026, and the staff app between March and June 2026.</li>
+      <li>The developer worked with an AI coding assistant, which wrote much of the code under the developer's direction.</li>
+      <li>Since July 2026: small fixes and improvements, a few days a month. The software runs about 1,400 automatic checks every time it is changed, so a fix does not break something else.</li>
+    </ul>
+    <div class="wait">Waiting for user input: the library side of the work (drawing the floor plans, collecting and checking the data), and the ongoing work for library staff.</div>
+  </div>
+</section>
+
+<section class="slide" data-group="Day-to-day work" data-toc="Why not a commercial service">
+  <div class="inner">
+    <div class="kicker">Day-to-day work · 6</div>
+    <h1 class="q">Why build your own instead of subscribing to a commercial service such as StackMap? What have the main benefits been?</h1>
+    <p class="short">A commercial vendor had approached us, but the price was relatively high for the number of shelves we have. We decided we could do it ourselves.</p>
+    <ul>
+      <li>No outside dependency: the library owns its data and its maps.</li>
+      <li>It fits our call numbers, our collections and both our languages (Hebrew and English).</li>
+      <li>No subscription fee, and hosting costs very little.</li>
+      <li>It was an enjoyable project, and we learned a lot from it.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="slide" data-group="The project" data-toc="Time to first release">
+  <div class="inner">
+    <div class="kicker">The project · 1</div>
+    <h1 class="q">How long did the project take from kick-off to the first live release?</h1>
+    <p class="short">About five months from the first line of software to the map button going live in Primo. The floor plans had been drawn before that.</p>
+    <table>
+      <tr><td>15 January 2026</td><td>Work starts on the button in Primo</td></tr>
+      <tr><td>11 February</td><td>First working version: three floors, shelves highlighted</td></tr>
+      <tr><td>1 March</td><td>Work starts on the staff app</td></tr>
+      <tr><td>Mid-May</td><td>Staff begin editing the map in the app</td></tr>
+      <tr><td>21 June</td><td>The shelf map goes live in Primo for users</td></tr>
+    </table>
+    <div class="wait">Waiting for user input: when the project really began, with the drawing of the floor plans.</div>
+  </div>
+</section>
+
+<section class="slide" data-group="The project" data-toc="Testing and pilot">
+  <div class="inner">
+    <div class="kicker">The project · 2</div>
+    <h1 class="q">How long did testing and the pilot last before the live release?</h1>
+    <p class="short">There was no formal pilot. The map was built for Primo NDE only, so we could test it for some time on a view that patrons did not use.</p>
+    <ul>
+      <li>The closest thing to a pilot: we asked colleagues in the other four TAU libraries, especially the two that use StackMap, to check that our button did not interfere with their views.</li>
+      <li>The staff app had a round of hands-on testing on 14 to 17 May 2026, before staff started relying on it.</li>
+      <li>Every change is still tried first in a test copy of our Primo before it goes live.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-group="The project" data-toc="People and roles">
+  <div class="inner">
+    <div class="kicker">The project · 3</div>
+    <h1 class="q">How many people were involved, and in which roles? Who was in the core team, and who helped from time to time?</h1>
+    <p class="short">The team was just two people, both librarians.</p>
+    <ul>
+      <li>A librarian with expertise in mapping and in the library's floors and collections. This person started the project, drew the floor plans, checked the data against the real shelves, designed the staff app together with the developer, and was its main tester.</li>
+      <li>A librarian who is also a developer. This person built the Primo button and the staff app, working with an AI coding assistant.</li>
+      <li>Colleagues in the other TAU libraries helped only by checking that the button did not interfere with their Primo views.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-group="The project" data-toc="Time given to the project">
+  <div class="inner">
+    <div class="kicker">The project · 4</div>
+    <h1 class="q">How much time did team members give to the project: full-time, part-time, or alongside their regular work?</h1>
+    <p class="short">Alongside our regular work. Both of us are full-time library employees and did the project during our daily work.</p>
+    <ul>
+      <li>The developer's 150 to 250 hours were spread over about 65 days between January and December 2026, usually a few hours at a time.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-group="The project" data-toc="Total effort">
+  <div class="inner">
+    <div class="kicker">The project · 5</div>
+    <h1 class="q">Roughly how much effort did it take in total, and how was it split between library staff and technical staff?</h1>
+    <p class="short">Technical side: roughly 150 to 250 hours, about 20 to 30 working days (one to one and a half person-months). Library side: not yet estimated.</p>
+    <ul>
+      <li>The technical figure covers both the Primo button and the staff app. It is estimated from the software's own history, plus time for planning, testing and meetings.</li>
+      <li>It does not include drawing the floor plans or checking the data on the shelves, which were a large part of the work.</li>
+    </ul>
+    <div class="wait">Waiting for user input: the library side of the effort.</div>
+  </div>
+</section>
+
+<section class="slide" data-group="The project" data-toc="Primo NDE updates">
+  <div class="inner">
+    <div class="kicker">The project · 6</div>
+    <h1 class="q">How do you keep it working when Primo NDE is updated? Who checks?</h1>
+    <p class="short">The developer keeps watch, helped by automatic checks. No Primo update has broken the map so far.</p>
+    <ul>
+      <li>Every week, an automatic job reads Ex Libris' release notes for changes that affect customisations and reports anything new.</li>
+      <li>After a Primo release, an automatic test opens the shelf map on our live Primo to confirm it still works.</li>
+      <li>Ex Libris' updates to its customisation starter kit are reviewed one by one before we take them.</li>
+      <li>The next known risk is Primo NDE's technical upgrade planned for February 2027.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TECHNICAL ============ -->
+<section class="slide" data-group="Technical" data-toc="Building the online maps">
+  <div class="inner">
+    <div class="kicker">Technical · 1</div>
+    <h1 class="q">How do you build the online maps?</h1>
+    <p class="short">Each floor plan is drawn once in a drawing program, with every shelf drawn as a shape that has its own code. The staff app then links call numbers to those codes.</p>
+    <ul>
+      <li>The staff app cannot draw maps. It shows them, links shelves to call numbers, and checks a new plan against the data before it goes live.</li>
+      <li>A library adopting this has to draw its own floor plans first.</li>
+      <li>Our floor plans were drawn in Inkscape, a free drawing program. The call-number ranges were first kept in Excel tables.</li>
+      <li>Early on, as a test that the Primo button really worked, the tables were published online from Google Sheets. The staff app replaced that later.</li>
+    </ul>
+    <div class="demo"><b>Show in the app</b>Open a floor in the map screen: click a shelf and show its code and the call numbers linked to it.</div>
+  </div>
+</section>
+
+<section class="slide" data-group="Technical" data-toc="The Angular environment">
+  <div class="inner">
+    <div class="kicker">Technical · 2</div>
+    <h1 class="q">What does the Angular environment look like?</h1>
+    <p class="short">Angular is the technology Ex Libris uses for Primo NDE customisations. We use Ex Libris' official starter kit.</p>
+    <ul>
+      <li>The developer runs it on their own computer, connected to our real Primo, and sees each change straight away.</li>
+      <li>When it is ready, it is packed into one file and uploaded in Alma, first to a test view, then to the live view.</li>
+    </ul>
+    <div class="demo"><b>Show on the developer's computer, then in Primo</b>Start the local environment with Primo open, show the shelf map button working there, then show where the package is uploaded in Alma (Discovery › View List › Manage Customization Package).</div>
+  </div>
+</section>
+
+<section class="slide" data-group="Technical" data-toc="Reusing our work">
+  <div class="inner">
+    <div class="kicker">Technical · 3</div>
+    <h1 class="q">Could your code be adapted to our library, and would you share it? Could we use it as a starting point for our own application?</h1>
+    <p class="short">Yes. Both parts are public and free to reuse under open-source licences.</p>
+    <ul>
+      <li>A new library supplies its own: cloud account (we use Amazon Web Services), library and collection names as shown in Primo, floors and floor plans, and languages. The call-number ordering needs changing if it does not use Dewey.</li>
+      <li>A step-by-step guide for a new library comes with this presentation. It is written so it can also be handed to an AI coding assistant.</li>
+      <li>For technical questions, we are happy to arrange a follow-up meeting with the developer.</li>
+    </ul>
+    <div class="demo"><b>Show online</b>Open the two public projects on GitHub and the new-library guide.</div>
+  </div>
+</section>
+
+<div class="review-bar">
+  <span>Draft for review. Your remarks are kept in this browser.</span>
+  <button type="button" id="mailRemarks">Email my remarks</button>
+  <button type="button" id="copyRemarks">Copy</button>
+</div>
+<div class="count" id="count"></div>
+<nav class="arrows">
+  <button id="back" type="button" aria-label="Previous question">← Back</button>
+  <button id="fwd" class="fwd" type="button" aria-label="Next question">Next →</button>
+</nav>
+<div class="toc-hint">Questions ▴</div>
+<div class="toc-zone" aria-hidden="true"></div>
+<nav class="toc" id="toc" aria-label="All questions"></nav>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const toc = document.getElementById('toc');
+  let lastGroup = null;
+  slides.forEach((s, i) => {
+    const g = s.dataset.group;
+    if (g && g !== lastGroup) { const h = document.createElement('h4'); h.textContent = g; toc.append(h); lastGroup = g; }
+    const a = document.createElement('a');
+    a.href = '#' + i; a.textContent = (i ? i + '. ' : '') + s.dataset.toc;
+    a.onclick = e => { e.preventDefault(); show(i); };
+    toc.append(a);
+  });
+  const links = [...toc.querySelectorAll('a')];
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('on', j === cur));
+    links.forEach((a, j) => a.classList.toggle('cur', j === cur));
+    document.getElementById('back').hidden = cur === 0;
+    document.getElementById('fwd').hidden = cur === slides.length - 1;
+    document.getElementById('count').textContent = cur ? `Question ${cur} of ${slides.length - 1}` : '';
+    slides[cur].scrollTop = 0;
+    history.replaceState(null, '', '#' + cur);
+  }
+  document.getElementById('back').onclick = () => show(cur - 1);
+  document.getElementById('fwd').onclick = () => show(cur + 1);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(cur + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+  });
+  show(parseInt(location.hash.slice(1)) || 0);
+  // ---- review mode: remarks ----
+  const KEY = 'shelf-map-qa-remarks-v1';
+  const store = JSON.parse(localStorage.getItem(KEY) || '{}');
+  slides.forEach((sl, i) => {
+    const box = document.createElement('div');
+    box.className = 'remarks';
+    box.innerHTML = '<label for="r' + i + '">Remarks on this page</label>' +
+      '<textarea id="r' + i + '" dir="auto" placeholder="Write a correction, an addition, or what is missing (Hebrew or English)"></textarea>' +
+      '<div class="saved"></div>';
+    sl.querySelector('.inner').append(box);
+    const ta = box.querySelector('textarea'), saved = box.querySelector('.saved');
+    ta.value = store[i] || '';
+    ta.addEventListener('keydown', e => e.stopPropagation());
+    ta.addEventListener('input', () => {
+      store[i] = ta.value; localStorage.setItem(KEY, JSON.stringify(store));
+      saved.textContent = 'Saved'; markToc();
+    });
+  });
+  function markToc() { links.forEach((a, i) => a.classList.toggle('has-remark', !!(store[i] || '').trim())); }
+  markToc();
+  function allRemarks() {
+    const out = [];
+    slides.forEach((sl, i) => {
+      const t = (store[i] || '').trim();
+      if (!t) return;
+      const q = sl.querySelector('h1').textContent.trim();
+      out.push((i ? 'Question ' + i : 'Introduction') + ': ' + q + '\n' + t);
+    });
+    return out.join('\n\n---\n\n');
+  }
+  document.getElementById('copyRemarks').onclick = async () => {
+    const t = allRemarks();
+    if (!t) { alert('No remarks yet.'); return; }
+    await navigator.clipboard.writeText(t); alert('All remarks copied. Paste them into an email.');
+  };
+  document.getElementById('mailRemarks').onclick = () => {
+    const t = allRemarks();
+    if (!t) { alert('No remarks yet.'); return; }
+    location.href = 'mailto:?subject=' + encodeURIComponent('Remarks on the shelf map Q&A') + '&body=' + encodeURIComponent(t);
+  };
+</script>
+</body>
+</html>
