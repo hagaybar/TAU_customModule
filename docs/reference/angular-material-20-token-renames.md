@@ -56,6 +56,15 @@ New names checked against `@angular/material` 20.2.14.
 No overrides in the `tma` family. Re-check before the fix:
 `grep -rnE -- '--(mdc|mat)-' src/assets/views src/app`
 
-The plan (#136): set old and new names side by side, so the CSS works on both the Angular 19
-and the Angular 20 host, and ship it before 7 Feb 2027; drop the old names once the live package
-is an Angular 20 build.
+Done in #136: old and new names side by side, so the CSS works on both the Angular 19 and the
+Angular 20 host. Drop the old names once the live package is an Angular 20 build.
+
+Which ones matter on 7 Feb: the **snackbar** is Primo's own component, so it reads the new name
+as soon as the host is on Angular 20; the live package must carry it by then. The **Shelf Map
+button** is rendered by this module's own bundled Angular Material (Material is not shared with
+the host in `webpack.config.js`), so it keeps reading the old names until we build with
+Material 20; it also sets `background-color`/`color` directly as a fallback.
+
+The class selectors our CSS targets (`.mat-mdc-snack-bar-container`, `.mdc-snackbar__surface`,
+`.mdc-button__label`, `.mat-mdc-unelevated-button`, `.mat-mdc-card-title`,
+`.mat-mdc-card-actions`) still exist in Angular Material 20.2.14.

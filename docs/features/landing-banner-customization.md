@@ -240,7 +240,7 @@ drift). Banner/landing rows are detailed in the sections above.
 
 | Comment fence | Selector | Effect |
 |---|---|---|
-| `Snackbar surface background` | `mat-snack-bar-container.mat-mdc-snack-bar-container`, `… .mdc-snackbar__surface` | `--tau-snackbar-bg` / `background-color: #fffde7` (pale-yellow snackbar) |
+| `Snackbar surface background` | `mat-snack-bar-container.mat-mdc-snack-bar-container`, `… .mdc-snackbar__surface` | `--tau-snackbar-bg` / `background-color: #fffde7` (pale-yellow snackbar). Sets the container token under both its Angular Material 19 name (`--mdc-snackbar-container-color`) and its Material 20 name (`--mat-snack-bar-container-color`) for the Feb 2027 upgrade (#136); the selectors' classes still exist in Material 20 (checked against 20.2.14) |
 | `Fix two-button group alignment in RTL` | `html[dir="rtl"] .dropdown-group` | `flex-direction:row-reverse` |
 | `Fallback … browzine button` | `.ti-browzine-button-container .ti-custom-button-text custom-svg-icon / .icon` | `margin-inline-start:0.2rem` (icon/text gap) |
 | `Add space between PDF button text and icon` | `.mdc-button__label .quicklink-button-text` | `margin-inline-end:0.2rem` |
