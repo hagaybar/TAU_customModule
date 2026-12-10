@@ -109,6 +109,7 @@ This directory contains all project documentation organized by topic.
 ### `/reference/`
 **Reference Materials**
 
+- **[angular-material-20-token-renames.md](reference/angular-material-20-token-renames.md)** - Angular Material 20 token renames (Feb 2027 upgrade)
 - **[sb-refresh-playbook.md](reference/sb-refresh-playbook.md)** - Alma SB/PSB refresh playbook (NDE era)
   - What to re-apply after each February/August sandbox refresh
   - Alma green scheme, CDI key, NDE colour theme

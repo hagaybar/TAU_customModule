@@ -13,6 +13,13 @@ checklist for the Angular 20 upgrade (issue #75).
 
 ---
 
+### `angular-material-20-token-renames.md`
+**Angular Material 20 design-token renames** for the February 2027 Primo NDE upgrade: links to
+Ex Libris' article and migration guide, a summary of the renames, and our four overrides with
+their verified new names (issues #75, #136).
+
+---
+
 ### `sb-refresh-playbook.md`
 **Alma SB / PSB refresh playbook, updated for the NDE era.**
 
