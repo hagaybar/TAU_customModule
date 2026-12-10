@@ -96,7 +96,10 @@ display: none;
 /* disable background-overlay on main page top image end*/
 /* Snackbar surface background */
 mat-snack-bar-container.mat-mdc-snack-bar-container {
+  /* Angular Material 20 renames this token (Primo NDE, Feb 2027). Both names until the host and
+     this package are on 20; then drop the --mdc- line. docs/reference/angular-material-20-token-renames.md */
   --mdc-snackbar-container-color: var(--tau-snackbar-bg, #fffde7);
+  --mat-snack-bar-container-color: var(--tau-snackbar-bg, #fffde7);
 }
 
 mat-snack-bar-container .mdc-snackbar__surface {

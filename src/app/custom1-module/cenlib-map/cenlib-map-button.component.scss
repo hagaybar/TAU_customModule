@@ -43,6 +43,11 @@
     --mdc-filled-button-container-color: var(--sys-primary-container, #d3e3ff);
     --mdc-filled-button-label-text-color: var(--sys-primary, #3f608a);
     --mat-filled-button-state-layer-color: var(--sys-primary, #3f608a);
+    // Angular Material 20 names (see docs/reference/angular-material-20-token-renames.md).
+    // Inert until this module is built with Material 20; then drop the three lines above.
+    --mat-button-filled-container-color: var(--sys-primary-container, #d3e3ff);
+    --mat-button-filled-label-text-color: var(--sys-primary, #3f608a);
+    --mat-button-filled-state-layer-color: var(--sys-primary, #3f608a);
 
     background-color: var(--sys-primary-container, #d3e3ff);
     color: var(--sys-primary, #3f608a);
