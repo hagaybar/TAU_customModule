@@ -36,6 +36,11 @@
   table { border-collapse: collapse; margin: 6px 0 18px; }
   td { padding: 4px 18px 4px 0; vertical-align: top; }
   td:first-child { white-space: nowrap; color: var(--muted); }
+  table.tasks { width: 100%; font-size: .95em; }
+  table.tasks th { text-align: start; font-size: 13px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent); border-bottom: 2px solid var(--ink); padding: 6px 18px 6px 0; }
+  table.tasks td { border-bottom: 1px solid var(--line); padding: 8px 18px 8px 0; }
+  table.tasks td:first-child { white-space: normal; color: var(--ink); font-weight: 600; width: 45%; }
 
   nav.arrows { position: fixed; right: 28px; bottom: 26px; display: flex; gap: 10px; z-index: 5; }
   nav.arrows button { font: inherit; font-size: 16px; padding: 10px 18px; border-radius: 6px;
@@ -84,7 +89,6 @@
     <div class="kicker">Questions and answers</div>
     <h1>A shelf map in Primo NDE</h1>
     <p>At Tel Aviv University's Sourasky Central Library, patrons click "Shelf map" on a Primo record and see the floor plan with the right shelf highlighted. Librarians keep the map up to date in a simple web app.</p>
-    <p>One page per question. Technical questions can be followed up in a separate meeting with the developer.</p>
   </div>
 </section>
 
@@ -93,13 +97,16 @@
   <div class="inner">
     <div class="kicker">Day-to-day work · 1</div>
     <h1 class="q">Which tasks can librarians do on their own, and which need technical help? What skills does routine work require?</h1>
-    <p class="short">Librarians do the day-to-day work themselves. Technical help is needed only for new floor plans or software changes.</p>
-    <ul>
-      <li>Staff can move call-number ranges between shelves by clicking the floor plan; add, correct or delete ranges; fix the problems the app lists; undo mistakes by restoring an earlier version; and upload a new floor plan.</li>
-      <li>Two account types: administrators can do everything, including opening accounts; editors change call-number ranges and can be limited to part of the library, such as one floor.</li>
-      <li>Technical help: drawing floor plans, adding a floor, changing the app.</li>
-      <li>Skills: knowing your call numbers and collection names as shown in Primo.</li>
-    </ul>
+    <p class="short">Librarians do the day-to-day work themselves. Each stage needs different skills.</p>
+    <table class="tasks">
+      <tr><th>Task</th><th>Who can do it, and the skills needed</th></tr>
+      <tr><td>Drawing the floor plans</td><td>A librarian with basic graphic-design skills</td></tr>
+      <tr><td>Turning the physical shelves into data (shelf lists, call-number table)</td><td>A librarian who works with Excel and a drawing program such as Inkscape</td></tr>
+      <tr><td>Day-to-day updates: moving, adding, correcting or deleting ranges, fixing listed problems, undoing mistakes, uploading a new floor plan</td><td>Any trained librarian in the app. Needs only knowledge of the call numbers and collection names as shown in Primo</td></tr>
+      <tr><td>Opening accounts for colleagues</td><td>A librarian with an administrator account. Editors can be limited to part of the library, such as one floor</td></tr>
+      <tr><td>Building or changing the software (the Primo button, the staff app), adding a floor</td><td>A librarian comfortable working with AI coding assistants, or a developer</td></tr>
+    </table>
+    
     <div class="demo"><b>Show in the app (do not save)</b>In the Map Editor, click a shelf, choose "Move to another shelf" on one of its ranges, and click the new shelf on the map. Then click "Undo my changes": the app has no test copy, so saving would change what patrons see.</div>
   </div>
 </section>
@@ -127,9 +134,10 @@
     <ul>
       <li>Today: 422 lines, 388 shelves, 19 collections, three floors.</li>
       <li>A class on several shelves is several lines. For example, 930.5 (Classical Studies) fills three shelves.</li>
+      <li>The reverse also happens: one shelf can hold several collections, as in the ML, CL and CB2 area on the second floor.</li>
       <li>The app refuses incomplete lines, reversed ranges, unknown floors and shelves missing from the plan. Overlaps only get a warning, since some are intentional.</li>
       <li>If a call number fits several lines, all matching shelves are highlighted: "The item should be in one of these shelves".</li>
-      <li>Primo matches on the library and collection name shown on the record, plus the call number without the author mark (Cutter). Built for Dewey; Library of Congress would need programming work.</li>
+      <li>Primo matches on the library and collection name shown on the record, plus the call number without the author mark (Cutter). Stopping at the class number was our choice; more precise matching is possible. Built for Dewey; Library of Congress would need programming work.</li>
     </ul>
     <div class="demo"><b>Show in the app, then in Primo</b>Open the call-number table in the app, then a Primo record with two shelves highlighted (pick it beforehand).</div>
   </div>
@@ -157,13 +165,12 @@
   <div class="inner">
     <div class="kicker">Day-to-day work · 5</div>
     <h1 class="q">How much work did the first implementation take, and what is the ongoing workload?</h1>
-    <p class="short">The software took roughly 150 to 250 hours of the developer's time (20 to 30 working days). Upkeep since then is a few days a month.</p>
+    <p class="short">Roughly 14 working days of library work and 20 to 30 working days of software work. Upkeep since then is a few days a month.</p>
     <ul>
-      <li>The Primo button was built mainly in January and February 2026, and the staff app between March and June 2026.</li>
-      <li>The developer worked with an AI coding assistant, which wrote much of the code under the developer's direction.</li>
+      <li>Library side: drawing the floor plans and turning the shelves into data. A rough estimate: it depends on the size of the library, design skills, and the patience to move a line right, then left, then right again.</li>
+      <li>Software side: the Primo button was built mainly in January and February 2026, and the staff app between March and June 2026. The developer worked with an AI coding assistant, which wrote much of the code under the developer's direction.</li>
       <li>Since July 2026: small fixes and improvements, a few days a month. The software runs about 1,400 automatic checks every time it is changed, so a fix does not break something else.</li>
     </ul>
-    <div class="wait">Waiting for user input: the library side of the work (drawing the floor plans, collecting and checking the data), and the ongoing work for library staff.</div>
   </div>
 </section>
 
@@ -176,7 +183,9 @@
       <li>No outside dependency: the library owns its data and its maps.</li>
       <li>It fits our call numbers, our collections and both our languages (Hebrew and English).</li>
       <li>No subscription fee, and hosting costs very little.</li>
+      <li>Faster, more efficient service: changes are made in-house, without waiting for a vendor.</li>
       <li>It was an enjoyable project, and we learned a lot from it.</li>
+      <li>The drawback: the know-how stays with the two of us. If one of us leaves, the project is at risk.</li>
     </ul>
   </div>
 </section>
@@ -186,7 +195,7 @@
   <div class="inner">
     <div class="kicker">The project · 1</div>
     <h1 class="q">How long did the project take from kick-off to the first live release?</h1>
-    <p class="short">About five months from the first line of software to the map being ready in our production Primo NDE view. Patrons saw it once the library switched from Primo VE to NDE, on 6 September 2026. The floor plans had been drawn before that.</p>
+    <p class="short">About five months from the first line of software to the map being ready in our production Primo NDE view. Patrons saw it once the library switched from Primo VE to NDE, on 6 September 2026.</p>
     <table>
       <tr><td>15 January 2026</td><td>Work starts on the button in Primo</td></tr>
       <tr><td>11 February</td><td>First working version: three floors, shelves highlighted</td></tr>
@@ -195,7 +204,6 @@
       <tr><td>21 June</td><td>The shelf map is added to our production NDE view (not yet open to patrons)</td></tr>
       <tr><td>6 September</td><td>The library switches from Primo VE to NDE, and patrons see the shelf map</td></tr>
     </table>
-    <div class="wait">Waiting for user input: when the project really began, with the drawing of the floor plans.</div>
   </div>
 </section>
 
@@ -208,6 +216,7 @@
       <li>The map was built for Primo NDE only, and our NDE view was not yet open to patrons, so no patrons saw it until the library switched from Primo VE to NDE on 6 September 2026.</li>
       <li>The closest thing to a pilot: we asked colleagues in the other four TAU libraries, especially the two that use StackMap, to check that our button did not interfere with their views.</li>
     </ul>
+    <div class="wait">Waiting for user input: did the other libraries or staff suggest changes that we then made?</div>
   </div>
 </section>
 
@@ -239,12 +248,11 @@
   <div class="inner">
     <div class="kicker">The project · 5</div>
     <h1 class="q">Roughly how much effort did it take in total, and how was it split between library staff and technical staff?</h1>
-    <p class="short">Technical side: roughly 150 to 250 hours, about 20 to 30 working days (one to one and a half person-months). Library side: not yet estimated.</p>
+    <p class="short">Roughly 35 to 45 working days in all: about 14 on the library side and 20 to 30 on the technical side.</p>
     <ul>
-      <li>The technical figure covers both the Primo button and the staff app. It is estimated from the software's own history, plus time for planning, testing and meetings.</li>
-      <li>It does not include drawing the floor plans or checking the data on the shelves, which were a large part of the work.</li>
+      <li>Library side: a few working days for each stage: checking shelf numbers, designing the map, building the Excel table, fixes to the app's screens and ease of use, and corrections to the table.</li>
+      <li>Technical side: both the Primo button and the staff app, estimated from the software's own history plus time for planning, testing and meetings.</li>
     </ul>
-    <div class="wait">Waiting for user input: the library side of the effort.</div>
   </div>
 </section>
 
@@ -271,7 +279,7 @@
     <ul>
       <li>The staff app cannot draw maps. It shows them, links shelves to call numbers, and checks a new plan against the data before it goes live.</li>
       <li>A library adopting this has to draw its own floor plans first.</li>
-      <li>Our floor plans were drawn in Inkscape, a free drawing program. The call-number ranges were first kept in Excel tables.</li>
+      <li>Our floor plans were drawn in PowerPoint, and the shelf codes were added in Inkscape, a free drawing program. The call-number ranges were first kept in Excel tables.</li>
       <li>Early on, as a test that the Primo button really worked, the tables were published online from Google Sheets. The staff app replaced that later.</li>
     </ul>
     <div class="demo"><b>Show in the app</b>Open a floor in the map screen: click a shelf and show its code and the call numbers linked to it.</div>
