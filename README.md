@@ -51,7 +51,7 @@ describes the `nde` family unless it says otherwise; TMA changes are logged in
 [`docs/features/tma-view-changelog.md`](docs/features/tma-view-changelog.md).
 
 **Key Technologies:**
-- Angular 18 standalone components
+- Angular 19 standalone components (Angular 20 planned after Primo's Feb 2027 upgrade, issue #75)
 - Shadow DOM manipulation
 - Custom Alma labels (i18n)
 - RTL/LTR bidirectional support
@@ -945,9 +945,9 @@ Design: [per-view isolation spec](docs/superpowers/specs/2026-09-09-per-view-iso
 ### Node.js and npm (Node Package Manager)
 
 > **`.nvmrc` pins Node 18.20.8.** With `nvm` installed, run `nvm use` in the repo root to switch
-> to it. That version is the reference for this Angular 18 build; the full suite and `npm run build`
-> have also been run cleanly on Node 20.20.0 (2026-09-03), so the pin is a known-good floor rather
-> than a hard ceiling.
+> to it. That version is the reference build environment (Angular 19 needs Node ^18.19.1, ^20.11.1 or ^22); the full suite and `npm run build`
+> have also been run cleanly on Node 20.20.0 (2026-09-03) and, for the Angular 19 build, Node 22.22.1 (2026-12-10), so the pin is a known-good floor rather
+> than a hard ceiling. Angular 20 (issue #135) will need Node ^20.19 or newer.
 
 1. **Verify Node.js and npm Installation:**
     - Open a terminal.

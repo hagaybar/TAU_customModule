@@ -19,6 +19,13 @@ names, (3) host DOM — element tags, classes, `data-qa` attributes — read wit
 
 ## 1. Shared runtime (module federation)
 
+> **Update 2026-12-10 (#134):** the module moved from Angular 18 to **Angular 19** (`@angular/*`
+> ^19.2.25, Material/CDK 19.2.19, NgRx ^19.0.0, ngx-translate 18.0.0, zone.js ~0.15.1, TypeScript
+> 5.8.3). `@ngx-translate/core` is **no longer shared**: the Primo shell hands its `TranslateService`
+> to `AppModule` (`src/app/app.module.ts`). The host is on 19.1.3, which does not satisfy
+> `^19.2.25`, so we still load our own Angular core (verified on `NDE_TEST`: our slots report
+> `ng-version="19.2.25"`). The table below describes the Angular 18 state it was written for.
+
 `webpack.prod.config.js` is `...require('./webpack.config')` plus `mode: 'production'` and
 `devtool: false` — the shared list is identical. It is declared at `webpack.config.js:76-86`,
 via the `share()` helper from `@angular-architects/module-federation`.
