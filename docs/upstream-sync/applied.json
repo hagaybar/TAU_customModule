@@ -61,5 +61,47 @@
     "subject": "third party version updates",
     "appliedAt": "2026-06-15",
     "reason": "Skipped via upstream-sync. package-lock.json-only refresh (no package.json change); all 305 bumps are build-time/transitive/platform-binary deps (@angular-devkit, @angular/cli, ajv, @babel, @rollup/* native binaries) — nothing runtime/browser. A fork should refresh its OWN lockfile via npm update rather than adopt upstream's resolved tree verbatim. Low value, low risk."
+  },
+  {
+    "sha": "c9d907f7bcf0aa762f216bb938ceb4aa5ee36434",
+    "decision": "applied",
+    "subject": "upgrade ngx-translate to v18",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "e8d1218151b70b782e983b3d694d2fb433ef1b4a",
+    "decision": "applied",
+    "subject": "update to angular 19",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "21d07fcd8863cec7060e4871114ffbc1460e79cf",
+    "decision": "applied",
+    "subject": "update to angular 19",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "5d325dc3a6564c3ec46a69bf43a5d7c3009707db",
+    "decision": "applied",
+    "subject": "update to angular 19",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "9c055fa0c1ffd45fa833e9638818cf45e757ddff",
+    "decision": "applied",
+    "subject": "update to angular 19",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "5a29fa64d2b0d0545f362d2113bab81862a19ae7",
+    "decision": "skipped",
+    "subject": "fix proxy error when using http based server",
+    "appliedAt": "2026-12-10",
+    "reason": "From upstream Angular-20-experimental. Dev proxy only: makes plain-http proxy targets work; TAU's targets are https. Depends on upstream's Aug 2026 proxy rewrite (asset-manifest, ProxyTlsAgent), which TAU's main has not taken. Revisit with that rewrite."
   }
 ]

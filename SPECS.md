@@ -1,7 +1,7 @@
 # CustomModule – Technical Specification
 
 ## Overview
-This project packages Primo New Discovery Experience (NDE) customizations as a standalone Angular 18 micro frontend. The build output is a Module Federation remote (`remoteEntry.js`) that the Primo shell loads to augment UI regions such as recommendations, headers, and other extension points. The repository supplies scaffolding so institutions can add Angular components, static assets, and theme overrides while staying aligned with the April 2025 NDE release.
+This project packages Primo New Discovery Experience (NDE) customizations as a standalone Angular 19 micro frontend. The build output is a Module Federation remote (`remoteEntry.js`) that the Primo shell loads to augment UI regions such as recommendations, headers, and other extension points. The repository supplies scaffolding so institutions can add Angular components, static assets, and theme overrides while staying aligned with the April 2025 NDE release.
 
 ## Runtime Integration
 - **Module Federation remote** (`webpack.config.js`): exposes `./custom-module` → `src/bootstrap.ts` and shares core Angular, RxJS, Material, NgRx, and translation libraries with the host. Assets from `src/assets` are copied into `dist/custom-module/assets` during build.
@@ -192,7 +192,7 @@ External vendors can develop and host add-ons that are dynamically loaded into t
 
 ## Testing & Tooling
 - Karma/Jasmine testing is configured (`src/app/services/asset-base.service.spec.ts`) but minimal—add specs for custom components and services.
-- Angular CLI analytics disabled; project relies on Angular 18, TypeScript 5.5, NgRx (not yet used in scaffolding), TranslateModule (initialized with empty config), and Angular Material.
+- Angular CLI analytics disabled; project relies on Angular 19, TypeScript 5.8, NgRx 19, ngx-translate 18 (the `TranslateService` is handed over by the Primo shell; see `src/app/app.module.ts`), and Angular Material 19.
 
 ## Open Items & Considerations
 - `selectorComponentMap` is empty—product teams must populate it with actual NDE integration points.

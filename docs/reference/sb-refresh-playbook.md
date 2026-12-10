@@ -7,7 +7,7 @@
 
 > **What changed since the pre-NDE version.** Alma-side work (green colour scheme, CDI key) is
 > unchanged. The Primo-side work is different: NDE is now the default discovery UI, and TAU's
-> NDE customization is an Angular 18 custom module built from
+> NDE customization is an Angular custom module (Angular 19 since Dec 2026) built from
 > [`hagaybar/TAU_customModule`](https://github.com/hagaybar/TAU_customModule) — **not** the old
 > AngularJS `viewCustom` package. The old CSS/JS steps no longer apply to NDE and have moved to
 > [Appendix A](#appendix-a--legacy-primo-ve-view) for the classic VE view, which is still

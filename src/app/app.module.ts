@@ -8,7 +8,7 @@ import {Router} from "@angular/router";
 // re-exports one family's component map (src/app/views/<family>/component-map.ts).
 // The unselected family is never imported, so its components never enter the bundle.
 import {selectorComponentMap} from "./state/view.generated";
-import {TranslateModule} from "@ngx-translate/core";
+import {TranslateService} from "@ngx-translate/core";
 import { CommonModule } from '@angular/common';
 import { AutoAssetSrcDirective } from './services/auto-asset-src.directive';
 import {SHELL_ROUTER} from "./injection-tokens";
@@ -16,8 +16,9 @@ import { dlog, ingestDebugQueryParam, logBootBanner } from './services/debug.uti
 
 
 
-export const AppModule = ({providers, shellRouter}: {providers:any, shellRouter: Router}) => {
-   @NgModule({
+export const AppModule = ({providers, shellRouter, translateService}: {providers:any, shellRouter: Router, translateService: TranslateService}) => {
+  translateService = translateService ? translateService : providers[1].useValue // this is for pre November release compatibility. Assuming TranslateService is the second provider in the array
+  @NgModule({
     declarations: [
       AppComponent
     ],
@@ -25,11 +26,14 @@ export const AppModule = ({providers, shellRouter}: {providers:any, shellRouter:
       BrowserModule,
       CommonModule,
       HttpClientModule,
-      AutoAssetSrcDirective,
-      TranslateModule.forRoot({})
+      AutoAssetSrcDirective
     ],
     exports: [AutoAssetSrcDirective],
-    providers: [...providers, {provide: SHELL_ROUTER, useValue: shellRouter}],
+    providers: [
+      ...providers,
+      {provide: SHELL_ROUTER, useValue: shellRouter},
+      {provide: TranslateService, useValue: translateService}
+    ],
     bootstrap: []
   })
   class AppModule implements DoBootstrap{
