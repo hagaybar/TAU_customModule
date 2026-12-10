@@ -103,5 +103,54 @@
     "subject": "fix proxy error when using http based server",
     "appliedAt": "2026-12-10",
     "reason": "From upstream Angular-20-experimental. Dev proxy only: makes plain-http proxy targets work; TAU's targets are https. Depends on upstream's Aug 2026 proxy rewrite (asset-manifest, ProxyTlsAgent), which TAU's main has not taken. Revisit with that rewrite."
+  },
+  {
+    "sha": "4dca589d511ab79c7d16f9de251b388e2e840751",
+    "decision": "applied",
+    "subject": "translate service is sent explicitly from shell app",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "094158681b31da6ef88e6e6a70dd55b429cfe0b0",
+    "decision": "applied",
+    "subject": "Angular 20 update",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "b290a191d8caf444e74c2e6173f53f3d73f72f6e",
+    "decision": "applied",
+    "subject": "Angular 20 update angular material to v20",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "f657772cf1298460e548299ad4f7d06ec61ee0e6",
+    "decision": "applied",
+    "subject": "Angular 20 update angular",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "8282763d31b9e7382346f0f07b71b980046e5375",
+    "decision": "applied",
+    "subject": "Angular 20 update ngrx update",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "0cb667cd8e9cb282002364771bea2a10cbfa59ee",
+    "decision": "applied",
+    "subject": "fix ngDevMode undefined exception when loading remote",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
+  },
+  {
+    "sha": "9abaaacf2438332ef828d18e64118c19dca6968d",
+    "decision": "applied",
+    "subject": "fallback for old way translate service is provided from shell app",
+    "appliedAt": "2026-12-10",
+    "branch": "upgrade/angular-20"
   }
 ]
