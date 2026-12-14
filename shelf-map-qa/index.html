@@ -21,6 +21,7 @@
     color: var(--accent); font-weight: 600; margin-bottom: 14px; }
   h1.q { font: 700 clamp(26px, 3.2vw, 40px)/1.25 Georgia, "Times New Roman", serif;
     margin: 0 0 56px; padding-bottom: 28px; border-bottom: 3px solid var(--ink); }
+  .note { color: var(--muted); font-size: .9em; margin: -36px 0 22px; }
   .short { font-size: 1.2em; font-weight: 600; margin: 0 0 20px; }
   ul { margin: 0 0 18px; padding-left: 1.2em; }
   li { margin: 0 0 10px; }
@@ -79,9 +80,21 @@
   .review-bar button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 4px;
     border: 1px solid var(--wait); background: #fff; cursor: pointer; }
   .toc a.has-remark::after { content: " ✎"; color: var(--wait); }
+  .download { margin-top: 36px; font-size: .95em; }
+  .download a { color: var(--accent); font-weight: 600; }
+  @media print {
+    @page { size: A4 landscape; margin: 14mm 18mm; }
+    html, body { height: auto; background: #fff; font-size: 15px; }
+    .slide { display: block !important; position: static; padding: 0; overflow: visible;
+      break-after: page; page-break-after: always; }
+    .slide:last-of-type { break-after: auto; page-break-after: auto; }
+    h1.q { margin-bottom: 28px; padding-bottom: 16px; }
+    .cover h1 { margin-top: 18vh; }
+    nav, .count, .toc, .toc-zone, .toc-hint, .review-bar, .remarks, .download { display: none !important; }
+  }
 </style>
 </head>
-<body class="review">
+<body>
 
 <!-- ============ COVER ============ -->
 <section class="slide cover" data-toc="Introduction" data-group="">
@@ -89,6 +102,7 @@
     <div class="kicker">Questions and answers</div>
     <h1>A shelf map in Primo NDE</h1>
     <p>At Tel Aviv University's Sourasky Central Library, patrons click "Shelf map" on a Primo record and see the floor plan with the right shelf highlighted. Librarians keep the map up to date in a simple web app.</p>
+    <p class="download"><a href="shelf-map-qa.pdf" download>Download the whole presentation (PDF)</a></p>
   </div>
 </section>
 
@@ -106,8 +120,6 @@
       <tr><td>Opening accounts for colleagues</td><td>A librarian with an administrator account. Editors can be limited to part of the library, such as one floor</td></tr>
       <tr><td>Building or changing the software (the Primo button, the staff app), adding a floor</td><td>A librarian comfortable working with AI coding assistants, or a developer</td></tr>
     </table>
-    
-    <div class="demo"><b>Show in the app (do not save)</b>In the Map Editor, click a shelf, choose "Move to another shelf" on one of its ranges, and click the new shelf on the map. Then click "Undo my changes": the app has no test copy, so saving would change what patrons see.</div>
   </div>
 </section>
 
@@ -123,6 +135,7 @@
       <li>Who does what: the collection managers in our library come to us with the change and what needs revising, the ranges, the floor plan or both. We guide them through making it in the app.</li>
       <li>So far we have not had to handle an actual reorganisation.</li>
     </ul>
+    <div class="demo"><b>Show in the app (do not save)</b>In the Map Editor, click a shelf, choose "Move to another shelf" on one of its ranges, and click the new shelf on the map. Then click "Undo my changes": the app has no test copy, so saving would change what patrons see.</div>
   </div>
 </section>
 
@@ -132,14 +145,15 @@
     <h1 class="q">How do you define call-number ranges? What happens when one class fills several shelves, or a call number fits more than one location?</h1>
     <p class="short">The map is a table: each line links a call-number range in a collection to one shelf on one floor.</p>
     <ul>
+      <li>How Primo finds the shelf: it reads three things from the record, the library, the collection name as shown in Primo, and the call number. It then looks for the line in that collection whose range contains the call number. Only the class number counts, not the author mark (Cutter): for "930.5 ABC" it looks up 930.5. Stopping at the class number was our choice; more precise matching is possible. Built for Dewey; Library of Congress would need programming work.</li>
       <li>Today: 422 lines, 388 shelves, 19 collections, three floors.</li>
       <li>A class on several shelves is several lines. For example, 930.5 (Classical Studies) fills three shelves.</li>
       <li>The reverse also happens: one shelf can hold several collections, as in the ML, CL and CB2 area on the second floor.</li>
       <li>The app refuses incomplete lines, reversed ranges, unknown floors and shelves missing from the plan. Overlaps only get a warning, since some are intentional.</li>
       <li>If a call number fits several lines, all matching shelves are highlighted: "The item should be in one of these shelves".</li>
-      <li>Primo matches on the library and collection name shown on the record, plus the call number without the author mark (Cutter). Stopping at the class number was our choice; more precise matching is possible. Built for Dewey; Library of Congress would need programming work.</li>
+      <li>Example: the Chinese collection on the second floor. Shortened ranges there led to mistakes, such as one shelf's range sitting inside another's.</li>
     </ul>
-    <div class="demo"><b>Show in the app, then in Primo</b>Open the call-number table in the app, then a Primo record with two shelves highlighted (pick it beforehand).</div>
+    <div class="demo"><b>Show in Primo</b><a href="https://tau.primo.exlibrisgroup.com/nde/fulldisplay?query=gesta&amp;tab=TAU&amp;search_scope=TAU&amp;lang=he&amp;vid=972TAU_INST:NDE&amp;docid=alma990011995260204146&amp;adaptor=Local%20Search%20Engine&amp;context=L&amp;isFrbr=false&amp;isHighlightedRecord=false&amp;state=" target="_blank" rel="noopener">Open this record in Primo</a> and click "Shelf map": two shelves are highlighted.</div>
   </div>
 </section>
 
@@ -149,34 +163,20 @@
     <h1 class="q">How do you find and correct errors in everyday use? Can users report a wrong location, and how do staff check the map against the shelves?</h1>
     <p class="short">The app catches most typing mistakes before they are saved. Mistakes it cannot see, such as books not where the map says, are found by staff.</p>
     <ul>
+      <li>Today there are no regular checks of the map against the shelves, and there is no "report an error" button yet. We rely on staff to report mistakes.</li>
       <li>A "Problems" page lists every issue in plain words and can be exported to Excel. Shelves with no call numbers are marked "unassigned".</li>
       <li>Every save keeps the previous version. The last 20 versions can be compared and brought back.</li>
       <li>Staff report problems they notice. For example, in November 2026 staff reported seven records without the map button; the cause was in the Alma item data, not in the map.</li>
       <li>Each time a user opens the map, we record whether a shelf was found. This shows where the map has gaps.</li>
-      <li>Users cannot report a wrong location from Primo yet.</li>
       <li>The first check against the real shelves was done by hand: walking the shelves, looking at what was on each one, and writing lists.</li>
-      <li>Today there are no regular checks of the map against the shelves. We rely on staff to report mistakes.</li>
     </ul>
     <div class="demo"><b>Show in the app</b>Open the Problems page, then the version history, and bring back an earlier version (or show where you would).</div>
   </div>
 </section>
 
-<section class="slide" data-group="Day-to-day work" data-toc="Effort: first build and upkeep">
-  <div class="inner">
-    <div class="kicker">Day-to-day work · 5</div>
-    <h1 class="q">How much work did the first implementation take, and what is the ongoing workload?</h1>
-    <p class="short">Roughly 14 working days of library work and 20 to 30 working days of software work. Upkeep since then is a few days a month.</p>
-    <ul>
-      <li>Library side: drawing the floor plans and turning the shelves into data. A rough estimate: it depends on the size of the library, design skills, and the patience to move a line right, then left, then right again.</li>
-      <li>Software side: the Primo button was built mainly in January and February 2026, and the staff app between March and June 2026. The developer worked with an AI coding assistant, which wrote much of the code under the developer's direction.</li>
-      <li>Since July 2026: small fixes and improvements, a few days a month. The software runs about 1,400 automatic checks every time it is changed, so a fix does not break something else.</li>
-    </ul>
-  </div>
-</section>
-
 <section class="slide" data-group="Day-to-day work" data-toc="Why not a commercial service">
   <div class="inner">
-    <div class="kicker">Day-to-day work · 6</div>
+    <div class="kicker">Day-to-day work · 5</div>
     <h1 class="q">Why build your own instead of subscribing to a commercial service such as StackMap? What have the main benefits been?</h1>
     <p class="short">A commercial vendor had approached us, but the price was relatively high for the number of shelves we have. We decided we could do it ourselves.</p>
     <ul>
@@ -233,32 +233,24 @@
   </div>
 </section>
 
-<section class="slide" data-group="The project" data-toc="Time given to the project">
+<section class="slide" data-group="The project" data-toc="Effort, time and upkeep">
   <div class="inner">
     <div class="kicker">The project · 4</div>
-    <h1 class="q">How much time did team members give to the project: full-time, part-time, or alongside their regular work?</h1>
-    <p class="short">Alongside our regular work. Both of us are full-time library employees and did the project during our daily work.</p>
+    <h1 class="q">How much work did the project take, how was it split, and what is the ongoing workload?</h1>
+    <p class="note">This page answers three of your questions together: the first implementation and ongoing workload, the time team members gave, and the total effort and its split.</p>
+    <p class="short">Roughly 35 to 45 working days in all: about 14 on the library side and 20 to 30 on the technical side, done alongside our regular jobs. Upkeep is now a few days a month.</p>
     <ul>
-      <li>The developer's 150 to 250 hours were spread over about 65 days between January and December 2026, usually a few hours at a time.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" data-group="The project" data-toc="Total effort">
-  <div class="inner">
-    <div class="kicker">The project · 5</div>
-    <h1 class="q">Roughly how much effort did it take in total, and how was it split between library staff and technical staff?</h1>
-    <p class="short">Roughly 35 to 45 working days in all: about 14 on the library side and 20 to 30 on the technical side.</p>
-    <ul>
-      <li>Library side: a few working days for each stage: checking shelf numbers, designing the map, building the Excel table, fixes to the app's screens and ease of use, and corrections to the table.</li>
-      <li>Technical side: both the Primo button and the staff app, estimated from the software's own history plus time for planning, testing and meetings.</li>
+      <li>Library side, about 14 days: a few working days for each stage: checking shelf numbers, designing the map, building the Excel table, fixes to the app's screens and ease of use, and corrections to the table. A rough estimate: it depends on the size of the library, design skills, and the patience to move a line right, then left, then right again.</li>
+      <li>Technical side, 20 to 30 days: the Primo button was built mainly in January and February 2026, and the staff app between March and June 2026. The estimate comes from the software's own history plus time for planning, testing and meetings. The developer worked with an AI coding assistant, which wrote much of the code under the developer's direction.</li>
+      <li>Time given: both of us are full-time library employees and did the project alongside our daily work. The developer's 150 to 250 hours were spread over about 65 days between January and December 2026, usually a few hours at a time.</li>
+      <li>Since July 2026: small fixes and improvements, a few days a month. The software runs about 1,400 automatic checks every time it is changed, so a fix does not break something else.</li>
     </ul>
   </div>
 </section>
 
 <section class="slide" data-group="The project" data-toc="Primo NDE updates">
   <div class="inner">
-    <div class="kicker">The project · 6</div>
+    <div class="kicker">The project · 5</div>
     <h1 class="q">How do you keep it working when Primo NDE is updated? Who checks?</h1>
     <p class="short">The developer keeps watch, helped by automatic checks. No Primo update has broken the map so far.</p>
     <ul>
@@ -277,12 +269,11 @@
     <h1 class="q">How do you build the online maps?</h1>
     <p class="short">Each floor plan is drawn once in a drawing program, with every shelf drawn as a shape that has its own code. The staff app then links call numbers to those codes.</p>
     <ul>
-      <li>The staff app cannot draw maps. It shows them, links shelves to call numbers, and checks a new plan against the data before it goes live.</li>
-      <li>A library adopting this has to draw its own floor plans first.</li>
       <li>Our floor plans were drawn in PowerPoint, and the shelf codes were added in Inkscape, a free drawing program. The call-number ranges were first kept in Excel tables.</li>
-      <li>Early on, as a test that the Primo button really worked, the tables were published online from Google Sheets. The staff app replaced that later.</li>
+      <li>The staff app does not draw maps. Its job is to display the floor plans, link each shelf to its call numbers, and check a new plan against the data before it goes live.</li>
+      <li>A library adopting this has to draw its own floor plans first.</li>
     </ul>
-    <div class="demo"><b>Show in the app</b>Open a floor in the map screen: click a shelf and show its code and the call numbers linked to it.</div>
+    <div class="demo"><b>Show the drawing files, then the app</b>Open a floor plan in PowerPoint, then the same floor in Inkscape with its shelf codes. Then open that floor in the app's map screen: click a shelf and show its code and the call numbers linked to it.</div>
   </div>
 </section>
 
@@ -295,7 +286,7 @@
       <li>The developer runs it on their own computer, connected to our real Primo, and sees each change straight away.</li>
       <li>When it is ready, it is packed into one file and uploaded in Alma, first to a test view, then to the live view.</li>
     </ul>
-    <div class="demo"><b>Show on the developer's computer, then in Primo</b>Start the local environment with Primo open, show the shelf map button working there, then show where the package is uploaded in Alma (Discovery › View List › Manage Customization Package).</div>
+    <div class="demo"><b>Show online</b>Open <a href="https://github.com/ExLibrisGroup/customModule" target="_blank" rel="noopener">Ex Libris' official starter kit on GitHub</a> (customModule for Primo NDE), then show where the package is uploaded in Alma (Discovery › View List › Manage Customization Package).</div>
   </div>
 </section>
 
@@ -359,7 +350,7 @@
   });
   show(parseInt(location.hash.slice(1)) || 0);
   // ---- review mode: remarks ----
-  const KEY = 'shelf-map-qa-remarks-v1';
+  const KEY = 'shelf-map-qa-remarks-v2';
   const store = JSON.parse(localStorage.getItem(KEY) || '{}');
   slides.forEach((sl, i) => {
     const box = document.createElement('div');
