@@ -1,15 +1,13 @@
 # Open tasks
 
-Last updated: 2026-11-26
+Last updated: 2026-12-13
 
 ## PRs
-- #26 (second-library Shelf Map assessment dashboard, draft) — parked with #27 until the user calls for it
-- #125 (open-tasks update of 18.11) — superseded by this list; close it unmerged
-- branch `docs/open-tasks-2026-11-25` (this list) — pushed, no PR yet; open one
+- None open
 
 ## Issues
 - #110 (Shelf Map missing buttons reported 11.11.26) — 4 of 7 fixed and verified live; cases 1, 4, 7 (B1 copies mapped only in B2), cabinet 52A `792.75` typo and Simchoni `355.1` gap wait on staff; not urgent, recheck on report
-- #75 (Primo NDE Angular 20 upgrade, Feb 2027) — checked 25.11: no Ex Libris guidance or test environment yet, upstream branches unchanged; weekly watch reports on the issue; start `upgrade/angular-20` once guidance names the official template
+- #75 (Primo NDE Angular 20 upgrade, Feb 2027) — live NDE on Angular 19 since 10.12 (#142); Angular 20 build ready on branch `upgrade/angular-20` (#135 done). Next: #138 (sandbox tests) from 24.1.27, when the Primo sandbox gets Angular 20 (a cloud reminder task fires that day and comments on #138); optional before then: #137 (local checks of the Angular 20 build); after 7.2.27: #139 (merge, upload to NDE, drop old token names)
 - #14 (call-number handling tied to Central Library conventions) — research; needed before a second library
 - #47 (let Alma Sandbox origin fetch Shelf Map data from CloudFront) — CORS change is infrastructure; needs the user
 - #27 (onboard Neiman library to Shelf Map) — on hold until the user calls for it
