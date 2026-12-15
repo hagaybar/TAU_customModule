@@ -42,6 +42,10 @@ unless the user asks otherwise. This rule authorizes no merge, push to productio
 - Packages built only to compare: `npm run build:check` (archived under `verification/`, never uploaded).
 - **A build is not a deploy.** Upload by hand in Alma Back Office, fill in the manifest's `note`, and confirm the boot banner in the browser console names the package.
 
+## Issues (RULE)
+
+Write every new issue in the work-ready format, in this order: **Why**, **Done when** (checkable items), **Lane** (top-level folder, or "whole repo"), **Risk** (low / medium / high, with a reason), **Order** (`Blocked by #N`, `Blocks #N` or `Any order`), **Decide first** (owner choices as options with a recommendation, or empty), **Out of scope**. The full definition and the `auto-build: safe` rule are in #144. Too big for one PR → an umbrella that lists its pieces. Once work starts the issue text is frozen; findings go in comments.
+
 ## Debug logging (RULE)
 
 - **No direct `console.log`/`warn`/`info` in shipped components**: use `dlog()`/`dwarn()` from `src/app/services/debug.util.ts` (off in `NDE`, on in `NDE_TEST`, silent in any other view). `console.error` is allowed for real errors.
