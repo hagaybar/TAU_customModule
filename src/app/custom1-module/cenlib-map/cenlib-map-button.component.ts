@@ -39,8 +39,8 @@ const SHELF_MAP_OWNER_ATTR = 'data-tau-shelf-map-owner';
  *
  * MDM (Multi-Dimensional Mapping): Supports multiple libraries and locations.
  * Button visibility is determined by:
- * 1. Library name exists in LIBRARY_CONFIG
- * 2. Location name exists in that library's locations
+ * 1. The library is in LIBRARY_CONFIG (matched by Alma library code, else by name)
+ * 2. The location is in that library's locations (matched by Alma location code, else by name)
  * 3. A mapping exists for the library+location+call number combination
  *
  * The call number is extracted from the location summary (first item's call number).
@@ -86,6 +86,12 @@ export class CenlibMapButtonComponent implements AfterViewInit, OnDestroy {
 
   /** Raw call number (from summary, for display) */
   private rawCallNumber: string = '';
+
+  /** Alma library code from the host holding (e.g. "AC1"); empty when read from the DOM */
+  private libraryCode: string = '';
+
+  /** Alma location code from the host holding (e.g. "CL1"); empty when read from the DOM */
+  private subLocationCode: string = '';
 
   /** Resolved library config (if found) */
   private libraryConfig: LibraryConfig | undefined = undefined;
@@ -201,6 +207,8 @@ export class CenlibMapButtonComponent implements AfterViewInit, OnDestroy {
     this.libraryName = facts.libraryName;
     this.collectionName = facts.collectionName;
     this.rawCallNumber = facts.rawCallNumber;
+    this.libraryCode = facts.libraryCode ?? '';
+    this.subLocationCode = facts.subLocationCode ?? '';
     this.callNumber = this.shelfMappingService.removeCutter(facts.rawCallNumber);
     if (!this.callNumber) {
       dlog('[CenlibMapButton] Call number has no class part:', facts.rawCallNumber);
@@ -251,8 +259,8 @@ export class CenlibMapButtonComponent implements AfterViewInit, OnDestroy {
    * Check if button should be shown based on MDM lookup
    */
   private checkShouldShow(): void {
-    // Step 1: Check if library is configured
-    this.libraryConfig = findLibraryConfig(this.libraryName);
+    // Step 1: Check if library is configured (by Alma code first, then by name — issue #149)
+    this.libraryConfig = findLibraryConfig(this.libraryName, this.libraryCode);
     if (!this.libraryConfig) {
       dlog(`[CenlibMapButton] Library not configured: "${this.libraryName}"`);
       this.shouldShow = false;
@@ -261,15 +269,25 @@ export class CenlibMapButtonComponent implements AfterViewInit, OnDestroy {
     }
 
     // Step 2: Check if collection is configured for this library
-    this.locationConfig = findLocationConfig(this.libraryConfig, this.collectionName);
+    this.locationConfig = findLocationConfig(
+      this.libraryConfig,
+      this.collectionName,
+      this.subLocationCode
+    );
     if (!this.locationConfig) {
       dlog(
-        `[CenlibMapButton] Collection not configured: "${this.collectionName}" in library "${this.libraryName}"`
+        `[CenlibMapButton] Collection not configured: "${this.collectionName}" (${this.subLocationCode || 'no code'}) in library "${this.libraryName}"`
       );
       this.shouldShow = false;
       this.cdr.detectChanges();
       return;
     }
+
+    // From here on use our own canonical (Hebrew) names, not the text Primo shows: they are the
+    // keys of the shelf data file (mapping.csv) and the dialog's Hebrew labels, and they don't
+    // change when Alma rewords a display name in either language.
+    this.libraryName = this.libraryConfig.nameHe;
+    this.collectionName = this.locationConfig.nameHe;
 
     // Step 3: Check if mapping exists in the CDN mapping data
     this.shelfMappingService

@@ -24,9 +24,9 @@ export interface CenlibMapDialogData {
   callNumber: string;
   /** Raw call number from DOM (for display) */
   rawCallNumber: string;
-  /** Library name (from DOM) */
+  /** Library name: the config's canonical Hebrew name (the mapping.csv key) */
   libraryName: string;
-  /** Collection name (from DOM, English or Hebrew depending on UI language) */
+  /** Collection name: the config's canonical Hebrew name (the mapping.csv key) */
   collectionName: string;
   /** Library name in English (from config) */
   libraryNameEn?: string;
