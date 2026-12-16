@@ -172,6 +172,8 @@ responsibilities and the shared contract in [CenLib Shelf Map](docs/features/map
 
 **Documentation:** See [CenLib Shelf Map](docs/features/map_cenlib_shelves/README.md) for the full feature guide (data model, CDN layout, matching rules, the companion Primo Maps repo, and how to extend it to another library).
 
+**For libraries considering the shelf map:** a short Q&A page, also downloadable as a PDF, answers the questions other libraries ask about the project: the work, the effort and the technology. It is at [Shelf map Q&A](https://hagaybar.github.io/TAU_customModule/shelf-map-qa/). Its only source is the `shelf-map-qa/` folder on this repo's `gh-pages` branch. Edit it there, and keep the address: it has been given to librarians.
+
 ---
 
 ### 3. Announcement Banner
