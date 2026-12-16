@@ -88,7 +88,7 @@ ShelfMappingService  ──HTTP──►  AWS CloudFront CDN
 
 | File | What it holds |
 |------|---------------|
-| `library.config.ts` | Whitelist of supported libraries and their locations. `nameHe` **must match the Primo NDE DOM text exactly** — it is the lookup key. |
+| `library.config.ts` | Whitelist of supported libraries and their locations. Each has an Alma `code` (the primary match, issue #149) and a `nameHe` (the name fallback, and the key into the CSV, so it must equal the CSV's `libraryNameHe` / `collectionNameHe`). |
 | `shelf-mapping.config.ts` | The `ShelfMapping` interface (CSV schema) plus legacy/fallback data. Production data comes from the CDN CSV. |
 | `data-source.config.ts` | AWS CloudFront base URL, CSV URL, floor-SVG URL builder, and cache duration (5 min). |
 
@@ -106,8 +106,8 @@ The shelf-mapping table (CSV on the CDN) has these columns:
 
 | Column | Meaning |
 |--------|---------|
-| `libraryName` / `libraryNameHe` | Library display name (EN / HE) — must match Primo DOM |
-| `collectionName` / `collectionNameHe` | Collection / sub-location name (EN / HE) — must match Primo DOM |
+| `libraryName` / `libraryNameHe` | Library display name (EN / HE). The button looks up by `libraryNameHe`, which must equal the config's `nameHe` |
+| `collectionName` / `collectionNameHe` | Collection / sub-location name (EN / HE). The button looks up by `collectionNameHe`, which must equal the config's `nameHe` |
 | `rangeStart`, `rangeEnd` | Inclusive call-number range (strings, e.g. `892.4`) |
 | `svgCode` | ID of the shelf element to highlight in the floor SVG |
 | `description` / `descriptionHe` | Human-readable section label |
@@ -116,7 +116,10 @@ The shelf-mapping table (CSV on the CDN) has these columns:
 | `notes` / `notesHe` | Optional librarian notes |
 
 The service indexes every mapping under **both** its English and Hebrew library/collection
-names, so lookups work regardless of the UI language.
+names. Since issue #149 the button always looks up with the config's canonical Hebrew names,
+whatever the UI language, so the CSV's English names no longer have to match what Primo shows.
+(Adding an Alma-code column to the CSV, so the file stops depending on names at all, is a
+planned follow-up.)
 
 ### Call-number matching
 
@@ -185,10 +188,21 @@ npm run sync:map-assets
 
 The button renders **only** when all three checks pass:
 
-1. The library name is present in `LIBRARY_CONFIG`.
-2. The collection name is a configured location of that library.
+1. The library is present in `LIBRARY_CONFIG`, matched by its Alma library code (`AC1`), or by
+   name when no code is available.
+2. The collection is a configured location of that library, matched by its Alma location code
+   (e.g. `CL1`), or by name when no code is available.
 3. The CDN mapping data contains at least one row matching *library + collection + call
-   number* (`ShelfMappingService.hasMappingAsync`).
+   number* (`ShelfMappingService.hasMappingAsync`), looked up with the config's canonical
+   Hebrew names.
+
+**Why codes (issue #149).** On 2026-12-16 the button vanished on the English UI for the CL1
+collection: Alma's English display name had gained the word "stacks", so it no longer matched
+our list, while the unchanged Hebrew name kept working. The Alma codes come with every
+holding, are the same in both languages, and don't change when a name is reworded. The codes
+were taken from Alma's location list (`docs/sourasky locations/locationList.xlsx`). Each was
+checked on a live record in Hebrew and English, except CK and CBG, for which no record could be
+found through Primo's search.
 
 **Where library, collection and call number come from** (`services/location-source.ts`, issue
 #38). First choice is the host's own holding: Ex Libris passes each custom component a
@@ -196,8 +210,8 @@ The button renders **only** when all three checks pass:
 `Delivery` store slice (`mainLocation`, `subLocation`, `callNumber`, plus `libraryCode` and
 `subLocationCode`). If that object is missing or reshaped, the button falls back to scraping the
 rendered text (`.getit-library-title`, `[data-qa="location-sub-location"]` with its trailing `;`
-stripped, `[data-qa="location-call-number"]`). Both give the same *localized display names*, so
-the config and mapping.csv still need the Hebrew and the English names (#9 is not solved by this).
+stripped, `[data-qa="location-call-number"]`). Only the host source carries the Alma codes; the
+text fallback gives display names only, so in that case the button matches by name as before.
 With debug logging on, the console line "Location from host" or "Location from DOM" says which
 source was used.
 
@@ -280,10 +294,11 @@ the application bootstrap (`src/app/app.module.ts`). Without it the button never
 
 ## Extending to another library / collection
 
-1. Find the **exact** library and collection names as Primo displays them, in Hebrew and
-   English (the Get It panel's library title and sub-location).
-2. Add a `LibraryConfig` entry (with matching `nameHe`) and its `locations` to
-   `library.config.ts`.
+1. Take the library's and each collection's **Alma code** from Alma's location list, and the
+   exact names as Primo displays them in Hebrew and English (the Get It panel's library title and
+   sub-location), for the name fallback.
+2. Add a `LibraryConfig` entry (with `code` and matching `nameHe`) and its `locations` (each
+   with `code`) to `library.config.ts`. The `nameHe` values must equal the CSV's Hebrew names.
 3. Draw the floor-plan SVG(s), give each shelf a stable element `id` (= `svgCode`), and
    upload them to the CDN `/maps/` path.
 4. Add the shelf-mapping rows (library, collection, ranges, `svgCode`, floor, labels) to the
