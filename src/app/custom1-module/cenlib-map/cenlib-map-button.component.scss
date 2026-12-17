@@ -44,10 +44,23 @@
     --mdc-filled-button-label-text-color: var(--sys-primary, #3f608a);
     --mat-filled-button-state-layer-color: var(--sys-primary, #3f608a);
     // Angular Material 20 names (see docs/reference/angular-material-20-token-renames.md).
-    // Inert until this module is built with Material 20; then drop the three lines above.
+    // Our build (Material 19.2) already reads these names; the three lines above are
+    // the older names, kept in case the host's own button styles reach this element.
     --mat-button-filled-container-color: var(--sys-primary-container, #d3e3ff);
     --mat-button-filled-label-text-color: var(--sys-primary, #3f608a);
     --mat-button-filled-state-layer-color: var(--sys-primary, #3f608a);
+
+    // How strong the tint is on hover, focus and press (issue #153). Our Material
+    // button reads these from the theme, but our theme stylesheet is not loaded inside
+    // Primo, so on the live page they were undefined, the tint went fully opaque in the
+    // label's own colour, and the label vanished on hover. The button carries them
+    // itself, under both names. Values are Material 3's standard ones.
+    --mat-button-filled-hover-state-layer-opacity: 0.08;
+    --mat-button-filled-focus-state-layer-opacity: 0.12;
+    --mat-button-filled-pressed-state-layer-opacity: 0.12;
+    --mat-filled-button-hover-state-layer-opacity: 0.08;
+    --mat-filled-button-focus-state-layer-opacity: 0.12;
+    --mat-filled-button-pressed-state-layer-opacity: 0.12;
 
     background-color: var(--sys-primary-container, #d3e3ff);
     color: var(--sys-primary, #3f608a);
