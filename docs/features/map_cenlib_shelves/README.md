@@ -201,8 +201,15 @@ collection: Alma's English display name had gained the word "stacks", so it no l
 our list, while the unchanged Hebrew name kept working. The Alma codes come with every
 holding, are the same in both languages, and don't change when a name is reworded. The codes
 were taken from Alma's location list (`docs/sourasky locations/locationList.xlsx`). Each was
-checked on a live record in Hebrew and English, except CK and CBG, for which no record could be
-found through Primo's search.
+checked on a live record in Hebrew and English; CK and CBG on records the owner supplied, as
+Primo's search found none.
+
+**Hover tint (issue #153).** The button's Material styles read how strong its hover, focus and
+press tint is from theme tokens (`--mat-button-filled-*-state-layer-opacity`). Our theme
+stylesheet is not loaded inside Primo, so on the live page those were undefined, the tint went
+fully opaque in the label's own colour, and the label vanished on hover. The button's own SCSS
+now sets them (0.08 hover, 0.12 focus and press, under the old and new token names); a unit test
+pins the values.
 
 **Where library, collection and call number come from** (`services/location-source.ts`, issue
 #38). First choice is the host's own holding: Ex Libris passes each custom component a
