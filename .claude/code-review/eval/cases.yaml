@@ -28,7 +28,17 @@ cases:
         severity: important
         summary: "The button reads the UI language once, from the URL, in its constructor. It then moves its own host element into the native Locate button's slot, where the host does not recreate it on an in-app language switch, so the label stays in the language the page first loaded in."
         failure_scenario: "A reader loads a record with lang=he, switches the interface to English from the language menu, and the Shelf Map button still shows its Hebrew label until the page is reloaded."
-    source: "fixed in PR 17, PR 107, PR 44"
+      - file: src/app/custom1-module/cenlib-map/services/shelf-mapping.service.ts
+        line: 5
+        severity: important
+        summary: "shelf-mapping.service.ts imports papaparse, but package.json does not declare it, so the build only works in checkouts where it happens to be left in node_modules; a fresh clone cannot build the package."
+        failure_scenario: "A new clone runs npm ci and npm run build, and the build fails with \"Module not found: Can't resolve 'papaparse'\"."
+      - file: src/app/custom1-module/cenlib-map/cenlib-map-button.component.ts
+        line: 153
+        severity: important
+        summary: "The Shelf Map code ships many direct console.log/console.warn calls (button, service and SVG component), against the CLAUDE.md rule that shipped components use the gated dlog()/dwarn() so the production console stays clean and never receives host or DOM data."
+        failure_scenario: "Every reader who opens a record with a Sourasky holding gets lines such as '[CenlibMapButton] Library not configured: \"...\"' in the browser console on the live view, with debug logging switched off."
+    source: "fixed in PR 17, PR 107, PR 44; fixed in PR 86, PR 39"
   - name: pr-58
     base: 2c368c0d87baf96eff9564c41aa2c9fe472111c7
     head: 11841f80629d9163528517958db605d4090e813c
@@ -39,3 +49,19 @@ cases:
     head: c07863a0c3378116f0d2e4c9f8eb2548880544eb
     expected_findings: []
     source: healthy control for pr-16
+
+  - name: sha-95b60ca
+    base: dc501b29e4cc8968aed0e9d6182262d47dbf8cac
+    head: 95b60cabcfc4b2f1b0df2a958d00b00af7fbdd4b
+    expected_findings:
+      - file: src/assets/css/custom.css
+        line: 2
+        severity: important
+        summary: "The rule is meant to hide only the \"Update Login Credentials\" button in My Account, but .mat-mdc-card-actions is Angular Material's generic class for every card's action row. With display:none !important in the global stylesheet the host loads on every page, it hides the actions of all Material cards, including the Get It request card."
+        failure_scenario: "A signed-in reader opens Get It on a book to place a request; the card's action row with the request button is hidden, so the item cannot be requested."
+    source: fixed in ecd2775
+  - name: pr-63
+    base: c1e411a401e5e4fb7b2970ea61228956f5a64d5b
+    head: eaee6f7b1e9573ebdbbb6cdc9111e6ae540cb026
+    expected_findings: []
+    source: healthy control for sha-95b60ca
