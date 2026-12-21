@@ -1,10 +1,11 @@
 # Open tasks
 
-Last updated: 2026-12-17
+Last updated: 2026-12-21
 
 ## Next, in order
 1. #152 (research: automated pre-ship test of NDE_TEST, guidelines) — protects every later production change, above all the Angular 20 merge (#139, after 7.2.27)
 2. #150 (shelf data file mapping.csv: add Alma codes) — not urgent; #151 already works around names
+3. #159 (Primo's own top banner, Feb 2027: replace or keep our announcement strip) — can't start before the sandbox gets the February release (24.1.27); check it then, alongside #138
 
 ## PRs
 - none open
@@ -12,8 +13,9 @@ Last updated: 2026-12-17
 ## Issues
 - #150 (mapping.csv: add Alma collection codes, stop depending on names) — owner decided 2026-12-16 to keep the CSV as is for now
 - #152 (research: automated pre-ship test of the NDE_TEST view) — research, writes the guidelines
+- #159 (Primo's native top banner vs our announcement strip) — opened 21.12; check on the sandbox from 24.1.27, then the owner decides
 - #110 (Shelf Map missing buttons reported 11.11.26) — 4 of 7 fixed and verified live; cases 1, 4, 7 (B1 copies mapped only in B2), cabinet 52A `792.75` typo and Simchoni `355.1` gap wait on staff; not urgent, recheck on report
-- #75 (Primo NDE Angular 20 upgrade, Feb 2027) — live NDE on Angular 19 since 10.12 (#142); Angular 20 build ready on branch `upgrade/angular-20` (#135 done). Next: #138 (sandbox tests) from 24.1.27, when the Primo sandbox gets Angular 20 (a cloud reminder task fires that day and comments on #138); optional before then: #137 (local checks of the Angular 20 build); after 7.2.27: #139 (merge, upload to NDE, drop old token names)
+- #75 (Primo NDE Angular 20 upgrade, Feb 2027) — live NDE on Angular 19 since 10.12 (#142); Angular 20 build ready on branch `upgrade/angular-20` (#135 done), versions aligned with Ex Libris' own Angular 20 template on 21.12 (#158); Primo sandbox still on Angular 19.1.3 on 21.12. Next: #138 (sandbox tests) from 24.1.27, when the Primo sandbox gets Angular 20 (a cloud reminder task fires that day and comments on #138); optional before then: #137 (local checks of the Angular 20 build); after 7.2.27: #139 (merge, upload to NDE, drop old token names)
 - #14 (call-number handling tied to Central Library conventions) — research; needed before a second library
 - #47 (let Alma Sandbox origin fetch Shelf Map data from CloudFront) — CORS change is infrastructure; needs the user
 - #27 (onboard Neiman library to Shelf Map) — on hold until the user calls for it
