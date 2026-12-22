@@ -112,7 +112,7 @@ was observed live for `nde-header-before` (2026-08-02) and
 | `nde-filters-group-before` | :16 | `FilterAssistPanelComponent` | Results, `/nde/search?query=…` | Filter sidebar; mounted once **per filter group**, only one renders |
 | `nde-search-no-results-bottom` | :22 | `NoResultsExternalLinksComponent` | Results with zero hits | Last child of `<nde-search-no-results>` |
 | `nde-location-top` | :25 | `CenlibMapButtonComponent` | Full record, `/nde/fulldisplay?docid=…` | Per `<nde-location>` in Get It; several instances per location |
-| `nde-header-before` | :41 | `AnnouncementBannerComponent` | Every page | Sibling *before* `<nde-header>`, above `header.top-bar`; outside the router outlet, never destroyed |
+| `nde-header-before` | :41 | none since 22.12.26 (#163); was `AnnouncementBannerComponent` | Every page | Sibling *before* `<nde-header>`, above `header.top-bar`; outside the router outlet, never destroyed |
 | `nde-collection-discovery-gallery-top` | :50 | `CollectionDiscoveryFilterComponent` | `/nde/collectionDiscovery` (lobby and every level) | First child of `<nde-collection-discovery-gallery>` |
 
 **Removed 2026-11-01:** `IllPickupLibrarySorterComponent` (slot `nde-ill-request-top`), which sorted
@@ -206,7 +206,7 @@ Shared helpers first, because three components use them.
   `--mdc-filled-button-label-text-color`, `--mat-filled-button-state-layer-color` and host tokens
   `--sys-primary-container`, `--sys-primary` (`cenlib-map-button.component.scss:42-48`).
 
-**AnnouncementBannerComponent** — `custom1-module/announcement-banner/`
+**AnnouncementBannerComponent** — `custom1-module/announcement-banner/` (not mounted since 22.12.26, #163)
 - Host DOM read: none beyond `<html lang/dir>` (`announcement-banner.component.ts:99-102, 130-140`)
   and its own tag name for logging (:104-108).
 - Depends on the slot being outside the router outlet (component lives for the whole session).
