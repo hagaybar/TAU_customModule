@@ -21,7 +21,8 @@ Last updated: 2026-12-22
 - #27 (onboard Neiman library to Shelf Map) — on hold until the user calls for it
 
 ## Done recently
-- 2026-12-22: #161 (all Hebrew menu labels bold) merged in #162; #163 (welcome strip removed, staff approved); both wait for the next upload to NDE
+- 2026-12-22: #161 (all Hebrew menu labels bold) merged in #162; #163 (welcome strip removed, staff approved); both live on NDE (package b15c63a), checked in Hebrew and English
+- 2026-12-22: #165 (Angular 20 leaked into live packages) — live is back on Angular 19; the build now refuses a mismatch
 - 2026-12-17: #153 (Shelf Map label vanished on hover) — fixed in #154, live on NDE (package 09f040f), checked by the owner and in Hebrew and English
 - 2026-12-16: #149 (Shelf Map button missing on the English UI) — fixed in #151, live on NDE (package c50ae37), all 19 collections verified in both languages
 

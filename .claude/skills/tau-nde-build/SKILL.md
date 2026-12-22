@@ -43,6 +43,13 @@ npm run build
 3. After switching between production/test views
 4. Before committing changes to `build-settings.env`
 
+## Installed packages must match the branch
+
+Switching branches changes `package-lock.json`, not `node_modules`. `npm run build` compares the two
+first (`scripts/check-installed-deps.mjs`) and refuses on a mismatch: run `npm ci`, then build again.
+Added after Angular 20 left over from `upgrade/angular-20` ended up in two live packages built from
+Angular 19 source (issue #165).
+
 ## Why the session's view decides
 
 **Why this exists.** The failure is not picking the wrong view at build time — the package
