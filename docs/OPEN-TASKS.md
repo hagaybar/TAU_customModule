@@ -3,14 +3,16 @@
 Last updated: 2026-12-22
 
 ## Next, in order
-1. #152 (research: automated pre-ship test of NDE_TEST, guidelines) — protects every later production change, above all the Angular 20 merge (#139, after 7.2.27)
-2. #150 (shelf data file mapping.csv: add Alma codes) — not urgent; #151 already works around names
-3. #159 (Primo's own top banner, Feb 2027: use it for future announcements?) — can't start before the sandbox gets the February release (24.1.27); check it then, alongside #138
+1. #168 (Shelf Map can show the practice copy's data, by a word in the address) — small; the maps app's sandbox is running and waits for it; the owner confirms "Decide first"
+2. #152 (research: automated pre-ship test of NDE_TEST, guidelines) — protects every later production change, above all the Angular 20 merge (#139, after 7.2.27)
+3. #150 (shelf data file mapping.csv: add Alma codes) — not urgent; #151 already works around names
+4. #159 (Primo's own top banner, Feb 2027: use it for future announcements?) — can't start before the sandbox gets the February release (24.1.27); check it then, alongside #138
 
 ## PRs
 - none open
 
 ## Issues
+- #168 (Shelf Map can show the practice copy's data) — waits for the owner's yes
 - #150 (mapping.csv: add Alma collection codes, stop depending on names) — owner decided 2026-12-16 to keep the CSV as is for now
 - #152 (research: automated pre-ship test of the NDE_TEST view) — research, writes the guidelines
 - #159 (Primo's native top banner vs our announcement strip) — opened 21.12; our strip was removed 22.12 (#163); check on the sandbox from 24.1.27, then the owner decides
