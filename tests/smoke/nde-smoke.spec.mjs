@@ -62,7 +62,7 @@ test.afterEach(async ({}, testInfo) => {
   expect(testInfo.ourErrors, 'errors raised by the custom module').toEqual([]);
 });
 
-test('boot: module loads, names the expected package, mounts the header banner', async ({ page }, testInfo) => {
+test('boot: module loads, names the expected package, mounts our components', async ({ page }, testInfo) => {
   const boot = page.waitForEvent('console', {
     predicate: (m) => m.text().startsWith('[TAU] custom module'),
     timeout: 45_000,
