@@ -103,9 +103,11 @@ test('TMA family remains token-optional; undeclared views still fail', t => {
 test('real npm lifecycle wiring stops compilation and packaging, and propagates verification flags', t => {
   const root = fixture(t);
   fs.mkdirSync(path.join(root, 'scripts'));
-  for (const name of ['check-tracking-build.mjs', 'write-tracking-token.mjs', 'select-view.mjs', 'view-changes.mjs']) {
+  for (const name of ['check-installed-deps.mjs', 'check-tracking-build.mjs', 'write-tracking-token.mjs', 'select-view.mjs', 'view-changes.mjs']) {
     fs.copyFileSync(path.join(repo, 'scripts', name), path.join(root, 'scripts', name));
   }
+  // The installed-packages check runs first; this project depends on nothing.
+  fs.writeFileSync(path.join(root, 'package-lock.json'), JSON.stringify({ packages: { '': {} } }));
   const original = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8')).scripts;
   // Exercise real lifecycle gates; substitute generation/compile/package markers only.
   const scripts = {
