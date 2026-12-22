@@ -370,8 +370,9 @@ html[lang="he"] .main-menu-container a.main-menu-label[href*="/researchAssistant
 /* 26.10.26 main-menu research assistant bold end */
 
 /* 22.12.26 main-menu interlibrary loan bold (Hebrew, issue #161)                               */
-/* mainmenu.label.BlankIll carried <b> on 19.08.26 and no longer does (verified live 22.12.26), */
-/* so the item renders at 500 between bold siblings. Keyed on the href, like the rule above.    */
+/* Do NOT bold this one with <b> in the Alma label: that was tried, and the raw tag showed up   */
+/* in the browser tab name, because this link opens a page inside Primo. So the label is plain  */
+/* text and the bold is here. Keyed on the href, like the rule above.                           */
 /* Second selector: the same item inside the "more options" list, where it moves when the bar   */
 /* is too narrow; only its title line, not the description under it. Hebrew only.               */
 html[lang="he"] .main-menu-container a.main-menu-label[href*="/blankIll"] .mdc-button__label,

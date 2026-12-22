@@ -534,8 +534,8 @@ Three small rules on the main menu at the top of every page:
   values carry `<b>`). Three are bolded in CSS instead, Hebrew only: the "more options" overflow
   button, which renders its label as plain text, so HTML would show literally; and the
   research-assistant and interlibrary-loan links, whose labels carry no `<b>`. Those two rules key on
-  the link's href (`/researchAssistant`, `/blankIll`), so they hold when the label text changes. The
-  interlibrary-loan rule also covers the "more options" list, where the item moves on narrow windows.
+  the link's href (`/researchAssistant`, `/blankIll`), so they hold when the label text changes. Do not put
+  `<b>` in the interlibrary-loan label: the raw tag then shows in the browser tab name. Its rule also covers the "more options" list, where the item moves on narrow windows.
 - **Shadow with a white gap (staff's option E of six).** On the results and full-record pages the
   sticky search band used to paint over the menu's own shadow. The header now sits above the band
   (`position: relative; z-index: 3`), and the band has a 14px top margin, so the shadow falls on a
