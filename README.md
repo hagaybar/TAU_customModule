@@ -39,7 +39,7 @@ lightweight CSS/asset overrides.
 | **Landing Search-Bar Flash Suppression** | CSS | ✅ Production | Hide the spurious results search bar that the host flashes on every landing-page load (Ex Libris defect) |
 | **"No Request Options" Notice Colour** | CSS | ✅ Production | Repaint the Get It "No available request options" message from the host's error red to cream, so an informational message stops reading as a failure |
 | **Resource-Type Tabs as Pills** | CSS | ✅ Production | The All / Books / Articles / Journals tabs above the results become light-blue pills, the selected one solid blue (staff's option B, live 12.11.26) |
-| **Main-Menu Styling** | CSS | ✅ Production | Bold Hebrew "more options", research-assistant and interlibrary-loan labels; the menu's shadow falls on a white gap above the search band (staff's option E) |
+| **Main-Menu Styling** | CSS | ✅ Production | All Hebrew menu labels bold; the menu's shadow falls on a white gap above the search band (staff's option E) |
 | **Custom Loading Animation** | Asset (Lottie) | ✅ Production | "Ring orbit" page-load animation, drawn at full size, replacing the default purple dots |
 | **Quick Links Open in New Tab** | JS | ⚠️ Workaround | Landing-page quick-link "cubes" pointing off-site open in a new tab. Stands in for the `openInNewTab` flag Alma's Back Office does not expose — **[remove when Ex Libris fixes it](#landing-quick-links--new-tab-customjs)** |
 
@@ -528,15 +528,12 @@ among the filter chips below them and asked for emphasis. Four options (A–D) w
 **Dates:** 26.10.26, 22.12.26 · **Issues/PRs:** [#51](https://github.com/hagaybar/TAU_customModule/issues/51), [#161](https://github.com/hagaybar/TAU_customModule/issues/161),
 [#88](https://github.com/hagaybar/TAU_customModule/pull/88), [#91](https://github.com/hagaybar/TAU_customModule/pull/91)
 
-Three small rules on the main menu at the top of every page:
+Two small changes to the main menu at the top of every page:
 
-- **Bold Hebrew labels.** Most menu items are bolded through their Alma labels (`mainmenu.label.*`
-  values carry `<b>`). Three are bolded in CSS instead, Hebrew only: the "more options" overflow
-  button, which renders its label as plain text, so HTML would show literally; and the
-  research-assistant and interlibrary-loan links, whose labels carry no `<b>`. Those two rules key on
-  the link's href (`/researchAssistant`, `/blankIll`), so they hold when the label text changes.
-  Do not put `<b>` in the interlibrary-loan label: the raw tag then shows in the browser tab name.
-  Its rule also covers the "more options" list, where the item moves on narrow windows.
+- **Bold Hebrew labels.** Every label in the Hebrew menu is bold, in the bar and in the "more
+  options" list, through one CSS rule. English is not bold. Do not add `<b>` to these labels in Alma
+  (`mainmenu.label.*`): labels are set per view, so NDE and NDE_TEST drift apart, and the raw tag can
+  show in the browser tab name. Labels that still carry `<b>` look the same as the rest.
 - **Shadow with a white gap (staff's option E of six).** On the results and full-record pages the
   sticky search band used to paint over the menu's own shadow. The header now sits above the band
   (`position: relative; z-index: 3`), and the band has a 14px top margin, so the shadow falls on a
