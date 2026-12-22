@@ -4,6 +4,16 @@
   display: flex;
   flex-direction: column;
 
+  // Same red as the practice copy's own banner (white on it is 5.3:1)
+  .sandbox-label {
+    background: #c8371e;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    padding: 6px 12px;
+    border-radius: 4px;
+  }
+
   .info-row {
     display: flex;
     align-items: baseline;

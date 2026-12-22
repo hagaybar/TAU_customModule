@@ -21,6 +21,7 @@ import { Subscription } from 'rxjs';
 import { FLOOR_LAYOUT, FloorData } from '../config/floor-layout.config';
 import { assetBaseUrl } from '../../../state/asset-base.generated';
 import { cdnAssetToLocalPath } from '../services/map-asset-fallback';
+import { isSandboxMaps } from '../config/maps-copy';
 import { dlog, dwarn } from '../../../services/debug.util';
 import { sanitizeSvgMarkup } from '../services/svg-sanitizer';
 
@@ -71,6 +72,9 @@ export class ShelfMapSvgComponent implements OnChanges, OnDestroy {
 
   /** Whether using external SVG mode */
   useExternalSvg = false;
+
+  /** The practice copy is on: a failed floor plan must show as failed, never as a sketch */
+  readonly isSandbox = isSandboxMaps();
 
   /** External SVG content (sanitized) */
   externalSvgContent: SafeHtml | null = null;

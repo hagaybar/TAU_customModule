@@ -71,8 +71,13 @@
   </div>
 </ng-container>
 
+<!-- Practice copy: say that the floor plan failed -->
+<p *ngIf="isSandbox && hasError && !isLoading" role="alert">
+  {{ language === 'he' ? 'לא ניתן לטעון את מפת הקומה מסביבת הניסוי.' : 'The floor plan could not be loaded from the practice copy.' }}
+</p>
+
 <!-- Fallback Mode (hardcoded floor layout) -->
-<ng-container *ngIf="!useExternalSvg && !isLoading">
+<ng-container *ngIf="!useExternalSvg && !isLoading && !isSandbox">
   <!-- Floor Selection Tabs -->
   <div class="floor-tabs">
     <button

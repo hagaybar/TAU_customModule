@@ -13,6 +13,7 @@ import { CommonModule } from '@angular/common';
 import { AutoAssetSrcDirective } from './services/auto-asset-src.directive';
 import {SHELL_ROUTER} from "./injection-tokens";
 import { dlog, ingestDebugQueryParam, logBootBanner } from './services/debug.util';
+import { ingestMapsSwitch } from './custom1-module/cenlib-map/config/maps-copy';
 
 
 
@@ -51,6 +52,7 @@ export const AppModule = ({providers, shellRouter, translateService}: {providers
       // reads the flag, so the banner reports the state the rest of this boot will see.
       ingestDebugQueryParam();
       logBootBanner();
+      ingestMapsSwitch(); // ?tauMaps=sandbox: before any Shelf Map button loads data
 
       dlog('🟢 TAU Custom Module: ngDoBootstrap started - Registering components...');
       dlog('🟢 TAU Custom Module: Total components to register:', selectorComponentMap.size);

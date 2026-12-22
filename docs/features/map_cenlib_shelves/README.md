@@ -20,6 +20,23 @@
 
 ---
 
+## Testing against the practice copy (`tauMaps=sandbox`)
+
+The maps app has a practice copy (sandbox) with its own shelf table and floor plans. To see its data
+on a real book page, add `&tauMaps=sandbox` to the Primo address and press Enter:
+
+`https://tau.primo.exlibrisgroup.com/nde/home?vid=972TAU_INST:NDE_TEST&lang=en&tauMaps=sandbox`
+
+- It lasts for that browser tab, although Primo soon drops the word from the address. A new tab
+  usually starts on live, so add the word there too. `&tauMaps=live` or closing the tab ends it.
+- The map window shows a red SANDBOX label. No label means live.
+- If the sandbox can't be read, no Shelf Map button appears. If only the floor plan fails, the window
+  says so. The copy of live's data packed in the add-on is never used.
+- It works in every view whose package includes it. Only the exact word counts; an address in the
+  link is ignored. Code: `cenlib-map/config/maps-copy.ts` (#168).
+
+---
+
 ## Overview
 
 The **CenLib Shelf Map** feature adds an interactive **"Shelf Map"** button to each holding

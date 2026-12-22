@@ -1,6 +1,7 @@
 <h2 mat-dialog-title [class.rtl]="currentLanguage === 'he'">{{ dialogTitle }}</h2>
 <mat-dialog-content [class.rtl]="currentLanguage === 'he'">
   <div class="location-info" [attr.dir]="currentLanguage === 'he' ? 'rtl' : 'ltr'">
+    <div class="sandbox-label" role="status" *ngIf="isSandbox">{{ sandboxLabel }}</div>
     <!-- Library and Location context -->
     <div class="info-row">
       <span class="label">{{ libraryLabel }}</span>
