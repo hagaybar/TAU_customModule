@@ -61,3 +61,15 @@ export function inCurrentCopy(url: string): string {
     ? SANDBOX_BASE_URL + url.slice(AWS_CDN_BASE_URL.length)
     : url;
 }
+
+/**
+ * The maps line of the console's boot banner: which copy is on, and how to change it.
+ * With the sandbox on it always shows. On live it shows only where asked (the test view,
+ * or debug logging on), so patrons' consoles stay as they were.
+ */
+export function mapsBannerLine(showWhenLive: boolean): string {
+  if (sandbox) {
+    return 'maps: SANDBOX (practice copy) in this tab — back to live: add &tauMaps=live to the URL, or close the tab';
+  }
+  return showWhenLive ? 'maps: live — practice copy: add &tauMaps=sandbox to the URL' : '';
+}

@@ -30,6 +30,9 @@ on a real book page, add `&tauMaps=sandbox` to the Primo address and press Enter
 - It lasts for that browser tab, although Primo soon drops the word from the address. A new tab
   usually starts on live, so add the word there too. `&tauMaps=live` or closing the tab ends it.
 - The map window shows a red SANDBOX label. No label means live.
+- The browser console (F12) says which copy is on and how to change it, in the `[TAU]` line printed at
+  each page load. With the sandbox on it says so in every view; on live, only in `NDE_TEST` or with
+  debug logging on.
 - If the sandbox can't be read, no Shelf Map button appears. If only the floor plan fails, the window
   says so. The copy of live's data packed in the add-on is never used.
 - It works in every view whose package includes it. Only the exact word counts; an address in the

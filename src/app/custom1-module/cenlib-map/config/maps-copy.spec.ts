@@ -6,7 +6,8 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { CenlibMapDialogComponent } from '../cenlib-map-dialog/cenlib-map-dialog.component';
 import { ShelfMappingService } from '../services/shelf-mapping.service';
 import { LIBRARY_CONFIG } from './library.config';
-import { ingestMapsSwitch } from './maps-copy';
+import { logBootBanner } from '../../../services/debug.util';
+import { ingestMapsSwitch, mapsBannerLine } from './maps-copy';
 
 /**
  * Issue #168: `tauMaps=sandbox` in the Primo address makes the Shelf Map read the
@@ -157,6 +158,33 @@ describe('the maps switch in the address (#168)', () => {
     http.verify();
     expect((fixture.nativeElement as HTMLElement).querySelector('tau-shelf-map-svg svg')).toBeNull();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('could not be loaded');
+  });
+
+  describe('what the browser console says when the page starts', () => {
+    function consoleText(search: string, showWhenLive: boolean): string {
+      const log = spyOn(console, 'log');
+      ingestMapsSwitch(search);
+      logBootBanner(mapsBannerLine(showWhenLive));
+      expect(log).toHaveBeenCalledTimes(1);
+      return log.calls.mostRecent().args.join(' ');
+    }
+
+    it('sandbox on: says so, and how to go back, even where logging is off', () => {
+      const text = consoleText('?tauMaps=sandbox', false);
+      expect(text).toContain('[TAU] custom module');
+      expect(text).toContain('maps: SANDBOX');
+      expect(text).toContain('&tauMaps=live');
+    });
+
+    it('live, where logging is on (the test view): says how to switch to the sandbox', () => {
+      const text = consoleText('', true);
+      expect(text).toContain('maps: live');
+      expect(text).toContain('&tauMaps=sandbox');
+    });
+
+    it('live, where logging is off (patrons): says nothing about the switch', () => {
+      expect(consoleText('', false)).not.toContain('tauMaps');
+    });
   });
 
   it('without the switch, the map window reads live and has no SANDBOX label', () => {
