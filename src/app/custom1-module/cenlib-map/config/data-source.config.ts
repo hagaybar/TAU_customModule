@@ -5,15 +5,19 @@
  * Source: AWS CloudFront CDN (shelf-mapping CSV + floor-plan SVGs)
  */
 
-/** AWS CloudFront CDN base URL */
-export const AWS_CDN_BASE_URL = 'https://d3h8i7y9p8lyw7.cloudfront.net';
+import { AWS_CDN_BASE_URL, inCurrentCopy } from './maps-copy';
+
+export { AWS_CDN_BASE_URL };
 
 export const DATA_SOURCE_CONFIG = {
   /**
    * AWS CloudFront CDN — shelf-mapping CSV.
    * CORS configured for tau.primo.exlibrisgroup.com and localhost.
+   * Read at each use: the practice copy may be switched on for this tab (maps-copy.ts).
    */
-  shelfMappingsUrl: `${AWS_CDN_BASE_URL}/data/mapping.csv`,
+  get shelfMappingsUrl(): string {
+    return inCurrentCopy(`${AWS_CDN_BASE_URL}/data/mapping.csv`);
+  },
 
   /** Cache duration in milliseconds (5 minutes default) */
   cacheDurationMs: 5 * 60 * 1000,

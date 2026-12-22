@@ -171,11 +171,13 @@ export function bootBannerText(state: DebugState, pkg: string): string {
  * distinguish "logging is off" from "this component never logged" from "the module never
  * loaded". Naming the package also makes a mis-deployed build visible on the first page
  * load rather than after an afternoon of confusion.
+ *
+ * `extra`: one more static line for the same banner (the maps switch, #168), or ''.
  */
-export function logBootBanner(): void {
+export function logBootBanner(extra = ''): void {
   try {
     const state = resolveDebugState(readWindowOverride(), readStoredValue(), deployedView());
-    console.log(bootBannerText(state, deployedPackage()));
+    console.log(bootBannerText(state, deployedPackage()) + (extra ? `\n      ${extra}` : ''));
   } catch {
     // The logger must never be able to break the page.
   }

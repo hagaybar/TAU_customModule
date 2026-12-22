@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ShelfMappingService } from '../services/shelf-mapping.service';
 import { ShelfMapping } from '../config/shelf-mapping.config';
+import { inCurrentCopy, isSandboxMaps } from '../config/maps-copy';
 import { ShelfMapSvgComponent } from '../shelf-map-svg/shelf-map-svg.component';
 import { readUiLanguage, UiLanguage } from '../../../services/ui-language';
 import { trackEvent, TrackProperties, viewId } from '../../../services/usage-tracking';
@@ -66,6 +67,9 @@ export class CenlibMapDialogComponent implements OnInit {
 
   /** Cached SVG codes array (prevents new array creation on each change detection) */
   svgCodes: string[] = [];
+
+  /** This page reads the practice copy's maps (tauMaps=sandbox) */
+  readonly isSandbox = isSandboxMaps();
 
   /** Loading state */
   isLoading = true;
@@ -205,6 +209,13 @@ export class CenlibMapDialogComponent implements OnInit {
     return this.currentLanguage === 'he' ? 'מפת מיקום המדף' : 'Shelf Location Map';
   }
 
+  /** Shown at the top of the window while the practice copy is on */
+  get sandboxLabel(): string {
+    return this.currentLanguage === 'he'
+      ? 'SANDBOX · סביבת ניסוי: זו אינה המפה האמיתית'
+      : 'SANDBOX · practice copy: this is not the real map';
+  }
+
   /** Close button label based on language */
   get closeLabel(): string {
     return this.currentLanguage === 'he' ? 'סגור' : 'Close';
@@ -270,7 +281,7 @@ export class CenlibMapDialogComponent implements OnInit {
     const floor = this.primaryMapping?.floor || '2';
 
     // Replace floor number in the SVG path
-    const basePath = this.data.svgPath;
+    const basePath = inCurrentCopy(this.data.svgPath);
 
     // Check if path contains AWS CloudFront URL pattern (floor_X.svg with underscore)
     const awsFloorPattern = /floor_\d+\.svg$/i;

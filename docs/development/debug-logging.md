@@ -35,6 +35,9 @@ never loaded at all**. Now it can:
 | `debug logging OFF` | The module is fine; you just have not turned logging on. |
 | `debug logging ON` and still nothing | The module is fine, logging is on — the silence is real. |
 
+The same banner carries a `maps:` line while the Shelf Map reads the practice copy, saying how to go
+back (and in `NDE_TEST`, how to switch it on): see `docs/features/map_cenlib_shelves/README.md`.
+
 The line also **names the package it was built for**, which makes a mis-deployed build
 visible on the first page load: if a `NDE_TEST` package has been uploaded to `NDE`, the
 banner says so immediately.
