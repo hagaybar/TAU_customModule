@@ -18,7 +18,7 @@ lightweight CSS/asset overrides.
 |---------|--------|-------------|
 | **External Search Integration** | ✅ Production | Search-links panel (filter sidebar) + external links on the no-results page — components with query mapping and bilingual RTL support |
 | **CenLib Shelf Map** | ✅ Production | Interactive "Shelf Map" button + floor-plan dialog that pinpoints an item on the shelf. Data-driven from a companion **Primo Maps** repo (`NDE_MAPS_MANGER`) via an AWS CloudFront CDN |
-| **Announcement Banner** | ✅ Production | Dismissible bilingual strip above the NDE header, announcing the refreshed look |
+| **Announcement Banner** | ⏸️ Off since 22.12.26 | Dismissible bilingual strip above the NDE header. Removed from the views after the launch period; the code is kept for a future announcement |
 | **Collection Discovery Filter** | ✅ Production | Hides chosen digital collections (by collection ID) from the Collection Discovery page at every nesting level, in both languages |
 
 ### 🎨 CSS & styling tweaks (lightweight overrides)
@@ -177,7 +177,12 @@ responsibilities and the shared contract in [CenLib Shelf Map](docs/features/map
 ---
 
 ### 3. Announcement Banner
-**Status:** ✅ Production (issue [#30](https://github.com/hagaybar/TAU_customModule/issues/30))
+**Status:** ⏸️ Off. Removed from NDE and NDE_TEST on 22.12.26 with staff approval (issue [#163](https://github.com/hagaybar/TAU_customModule/issues/163)); built in issue [#30](https://github.com/hagaybar/TAU_customModule/issues/30)
+
+> **To show an announcement again:** change the text and bump the `DISMISS_KEY` version in the component,
+> then add `['nde-header-before', AnnouncementBannerComponent]` to `src/app/views/nde/component-map.ts`.
+> The rest of this section describes the strip as it was when live.
+
 **Date Implemented:** 02.08.26 · **Production wording approved:** 03.08.26
 
 A full-width, dismissible announcement strip mounted **above** the NDE header, in the style of the

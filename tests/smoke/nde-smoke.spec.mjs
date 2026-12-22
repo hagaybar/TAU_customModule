@@ -48,10 +48,6 @@ const HOST_PROBES = /\/CENTRAL_CODE\.txt$/;
 
 test.beforeEach(async ({ page }, testInfo) => {
   await page.route(/mixpanel\.com/, (r) => r.abort());
-  // Show the announcement banner even if a previous run dismissed it.
-  await page.addInitScript(() => {
-    try { localStorage.removeItem('tauAnnouncementDismissed:v2'); } catch {}
-  });
   const ours = [];
   page.on('pageerror', (e) => { if (OURS.test(e.stack || '')) ours.push(`pageerror: ${e.message}`); });
   page.on('console', (m) => {
@@ -66,7 +62,7 @@ test.afterEach(async ({}, testInfo) => {
   expect(testInfo.ourErrors, 'errors raised by the custom module').toEqual([]);
 });
 
-test('boot: module loads, names the expected package, mounts the header banner', async ({ page }, testInfo) => {
+test('boot: module loads, names the expected package, mounts our components', async ({ page }, testInfo) => {
   const boot = page.waitForEvent('console', {
     predicate: (m) => m.text().startsWith('[TAU] custom module'),
     timeout: 45_000,
@@ -74,14 +70,16 @@ test('boot: module loads, names the expected package, mounts the header banner',
   await page.goto(SEARCH);
   expect((await boot).text()).toContain(`[TAU] custom module · ${PACKAGE} ·`);
 
-  const banner = slot(page, 'nde-header-before').locator('.tau-announcement');
-  await expect(banner).toBeVisible();
-  await expect(banner.locator('.tau-announcement__text')).not.toBeEmpty();
+  // The filter panel proves our components mounted.
+  const mounted = slot(page, 'nde-filters-group-before').first();
+  await expect(mounted).toBeAttached();
+  // The announcement strip was removed (issue #163).
+  await expect(page.locator('.tau-announcement')).toHaveCount(0);
 
   // Which Angular rendered the host and which rendered our components. They differ today
   // (host 19.1.3, ours 18.2.x: the share scope falls back to our bundled copy — doc §1).
   // Recorded, not asserted: the point is to see it change when either side upgrades.
-  const ours = await slot(page, 'nde-header-before').getAttribute('ng-version');
+  const ours = await mounted.getAttribute('ng-version');
   const host = await page.locator('nde-app-root').getAttribute('ng-version');
   const line = `host ${host ?? 'absent'} · ours ${ours ?? 'absent'}`;
   testInfo.annotations.push({ type: 'ng-version', description: line });
@@ -150,7 +148,6 @@ const CSS_CHECKS = [
 for (const { page: url, selectors } of CSS_CHECKS) {
   test(`custom.css selectors match host markup: ${url.split('?')[0]}`, async ({ page }) => {
     await page.goto(url);
-    await expect(slot(page, 'nde-header-before')).toBeAttached();
     // Our custom.css is loaded at all.
     await expect
       .poll(() => page.evaluate(() =>

@@ -26,7 +26,7 @@ npx playwright show-report                 # after a failure: screenshots and tr
 
 | Check | Page | Passes when |
 |---|---|---|
-| Boot | search results | console prints `[TAU] custom module · <INST>-<VIEW> · …`; announcement banner visible |
+| Boot | search results | console prints `[TAU] custom module · <INST>-<VIEW> · …`; our filter panel is mounted; no announcement strip |
 | No-results links | zero-hit search | `section.tau-external-search` with 3 links |
 | Shelf Map | full record | `button.cenlib-map-button` visible; click opens `.cenlib-map-dialog-panel` |
 | Collection Discovery | `/nde/collectionDiscovery` | collections in `hidden-collections.config.ts` are hidden and marked |
