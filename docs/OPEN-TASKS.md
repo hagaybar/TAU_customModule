@@ -21,6 +21,7 @@ Last updated: 2026-12-22
 - #27 (onboard Neiman library to Shelf Map) — on hold until the user calls for it
 
 ## Done recently
+- 2026-12-22: #157 (weekly Ex Libris watch) — removed, not repaired: Ex Libris moved its updates to a new portal. Read the month's [release notes](https://knowledge.ag-software.clarivate.com/primo/en-us/Release_Notes/Primo_VE/2027/January.html) by hand before a release, and say "check upstream" for template changes. The owner asked Ex Libris for an MCP server for its release notes
 - 2026-12-22: #161 (all Hebrew menu labels bold) merged in #162; #163 (welcome strip removed, staff approved); both live on NDE (package b15c63a), checked in Hebrew and English
 - 2026-12-22: #165 (Angular 20 leaked into live packages) — live is back on Angular 19; the build now refuses a mismatch
 - 2026-12-17: #153 (Shelf Map label vanished on hover) — fixed in #154, live on NDE (package 09f040f), checked by the owner and in Hebrew and English
